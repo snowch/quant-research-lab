@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Systematic Trading Research · Quant Research Lab</title>
+<link rel="stylesheet" href="course.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="brand" href="index.html">Quant Research Lab</a>
+    <a href="https://snowch.github.io/labs/">Books, Labs &amp; Courses</a>
+  </div>
+</header>
+<nav class="topnav" aria-label="Course parts">
+  <a href="index.html">Overview</a><a href="00-primer.html">Primer</a><a href="01-foundations.html">Part I</a><a href="02-finance.html">Part II</a><a href="03-research.html" aria-current="page">Part III</a><a href="04-project.html">Part IV</a>
+</nav>
+<main id="main">
+<header class="intro">
+  <h1>Systematic Trading Research</h1>
+  <p>Weeks 8–9. Requires returns, regression, and holdout evaluation from Part I. Build and audit a forecast-to-execution pipeline.</p>
+</header>
+<div class="page-grid">
+<nav class="sidebar" aria-label="Modules in this part"><a href="#module-8">8. Time series, factors, and signals</a><a href="#module-9">9. Backtesting and execution</a></nav>
+<div class="content"><section class="module" id="module-8"><h2>8. Time series, factors, and signals</h2><section class="chapter" id="chapter-8-1"><h3>8.1 Read observations in time order</h3>
+<article class="lesson" id="lesson-8-1-1">
+<h4>Distinguish price levels from returns</h4>
+<p>A random walk adds an unpredictable increment to each previous level. Its levels inherit a persistent history even if successive increments are independent. Check which process your model actually forecasts.</p>
+<p><strong>Worked example.</strong> A sequence of levels 100, 102, 101, 103 gives increments +2, −1, +2. Predicting the level near 103 may be easy without predicting the next increment.</p>
+<p><strong>Try it.</strong> If one-day changes have mean zero and are independent of the past, what is the mean forecast for the next level?</p>
+<details><summary>Check your answer</summary><p>The current level, 103. The forecast for the next increment is zero.</p></details>
+</article>
+<article class="lesson" id="lesson-8-1-2">
+<h4>Inspect lagged correlation and rolling volatility</h4>
+<p>Lag-one correlation pairs a value with the previous value. Rolling volatility uses a trailing window of observations available at the forecast timestamp. Window length trades responsiveness against noise.</p>
+<p><strong>Worked example.</strong> For returns +1%, −1%, +1%, −1%, lag-one correlation is negative. Perfect alternation in a tiny sample is weak evidence about future regimes.</p>
+<p><strong>Try it.</strong> Explain how a 5-day versus a 50-day rolling window responds to a sudden volatility increase.</p>
+<details><summary>Check your answer</summary><p>The short window usually reacts earlier and has noisier estimates. The long window retains more of the old regime.</p></details>
+</article>
+<article class="lesson" id="lesson-8-1-3">
+<h4>Separate factor exposure from residual behaviour</h4>
+<p>Regress asset returns on a chosen factor with a stated estimation period. The fitted sensitivity measures co-movement. A residual is the part unexplained by this fitted model, and it can include omitted exposures or noise.</p>
+<p><strong>Worked example.</strong> With zero intercept and market beta 1.2, a 2% factor return predicts a 2.4% asset return. An observed 3% asset return leaves a 0.6% residual.</p>
+<p><strong>Try it.</strong> With the same beta, the factor earns −1% and the asset earns −0.9%. Find the residual.</p>
+<details><summary>Check your answer</summary><p>+0.3 percentage points relative to the fitted return of −1.2%.</p></details>
+</article></section><section class="chapter" id="chapter-8-2"><h3>8.2 Evaluate a forecast</h3>
+<article class="lesson" id="lesson-8-2-1">
+<h4>Define target, horizon, and baseline</h4>
+<p>Write down the forecast origin, the observations available at that time, and the future interval being predicted. Choose a simple baseline and a metric that matches the decision.</p>
+<p><strong>Worked example.</strong> At the close of day t, use observed returns through t to predict squared return on day t+1. A fixed training-period variance is a baseline.</p>
+<p><strong>Try it.</strong> For a five-day target, why can neighbouring errors be statistically dependent?</p>
+<details><summary>Check your answer</summary><p>Consecutive five-day targets share four realised days, even when individual daily observations are independent.</p></details>
+</article>
+<article class="lesson" id="lesson-8-2-2">
+<h4>Compare rolling and expanding windows</h4>
+<p>A rolling estimator drops older observations. An expanding estimator accumulates them. Walk forward by estimating on the permitted history and scoring only the subsequent unseen observation or block.</p>
+<p><strong>Worked example.</strong> If the forecast is made after day 30, a 10-day rolling window ending at day 30 uses days 21–30 to forecast day 31.</p>
+<p><strong>Try it.</strong> Describe an expanding comparison anchored at day 1 for the same prediction.</p>
+<details><summary>Check your answer</summary><p>It uses days 1–30. Both methods must first score against the same day 31 outcome.</p></details>
+</article>
+<article class="lesson" id="lesson-8-2-3">
+<h4>Report performance across regimes</h4>
+<p>Aggregate error can hide a failure in the conditions that matter. Use predeclared regime definitions or simulator labels for evaluation. Those labels may be unavailable when making the forecast.</p>
+<p><strong>Worked example.</strong> A rolling variance estimator can improve average error during high-volatility periods but be noisier during calm periods.</p>
+<p><strong>Try it.</strong> Why should a true simulator regime label be held out of forecast features unless it would be observable?</p>
+<details><summary>Check your answer</summary><p>It gives the forecast privileged information. It can still be used afterwards to diagnose where the model worked.</p></details>
+</article></section>
+<section class="lab" aria-labelledby="lab-8">
+<h3 id="lab-8">Lab · Compare variance forecasts through a regime change</h3>
+<p>Run the rolling and expanding estimators against the fixed baseline on one chronological path. Change the window and report holdout error by regime. State which observations each forecast could use and freeze the choice before a fresh-seed run.</p>
+
+<p>Unzip the <a href="quant-research-labs.zip" download>Python lab pack</a>, open a terminal in the extracted directory, and run:</p>
+<pre><code>python3 run.py 8</code></pre>
+</section></section><section class="module" id="module-9"><h2>9. Backtesting and execution</h2><section class="chapter" id="chapter-9-1"><h3>9.1 Build an auditable backtest</h3>
+<article class="lesson" id="lesson-9-1-1">
+<h4>Timestamp data, decisions, and fills</h4>
+<p>Separate when data are observed from when an order can be executed. In a close-to-close series, a signal using the close of t can be applied after that close. With fills restricted to closes and a one-close delay, its first possible fill is at t+1.</p>
+<p><strong>Worked example.</strong> A signal formed from Monday&#x27;s close can fill at Tuesday&#x27;s close under that rule. The new position first earns the Tuesday-to-Wednesday move.</p>
+<p><strong>Try it.</strong> If a report awards the Monday-to-Tuesday return to that position, what happened?</p>
+<details><summary>Check your answer</summary><p>It assigned return from before the position existed.</p></details>
+</article>
+<article class="lesson" id="lesson-9-1-2">
+<h4>Reconcile positions and P&amp;L</h4>
+<p>Use the position held across each price interval to calculate the mark-to-market change. Deduct fill costs when the position changes. Test a tiny path where every step can be checked.</p>
+<p><strong>Worked example.</strong> Hold one share from price 100 to 105. A sell at 105 costs 0.2. Equity increases by 4.8 over the interval including the fee.</p>
+<p><strong>Try it.</strong> If the price rises to 110 after the sell and no position remains, what is the contribution of the next price move?</p>
+<details><summary>Check your answer</summary><p>Zero.</p></details>
+</article>
+<article class="lesson" id="lesson-9-1-3">
+<h4>Catch look-ahead and survivorship errors</h4>
+<p>Look-ahead uses data unavailable at decision time. Survivorship filters a historical universe using future membership or outcomes. Use synthetic timelines with known answers to test both possibilities.</p>
+<p><strong>Worked example.</strong> A simulation discards stocks that will later disappear before selecting last year&#x27;s universe. It implicitly prefers survivors.</p>
+<p><strong>Try it.</strong> Define a test for an asset removed on day 8.</p>
+<details><summary>Check your answer</summary><p>Keep it eligible on earlier days if it was tradable then. Check the removal and terminal cash flow at their known timestamps.</p></details>
+</article></section><section class="chapter" id="chapter-9-2"><h3>9.2 Model the cost of trading</h3>
+<article class="lesson" id="lesson-9-2-1">
+<h4>Add spread, fees, and delayed fills</h4>
+<p>A fill model maps target positions to trades and execution prices. Include a spread or slippage convention, fees, and the earliest permitted fill. State which costs the simplified model excludes.</p>
+<p><strong>Worked example.</strong> Buying one share at a midpoint of 100 with half-spread 0.05 and commission 0.10 costs 100.15.</p>
+<p><strong>Try it.</strong> If the midpoint stays 100 and you sell under the same costs, what is the round-trip loss?</p>
+<details><summary>Check your answer</summary><p>0.30, comprising 0.10 spread and 0.20 commissions.</p></details>
+</article>
+<article class="lesson" id="lesson-9-2-2">
+<h4>Compare gross and net results on matched paths</h4>
+<p>Use the same market paths for policies that you want to compare. Record gross P&amp;L, total costs and turnover. A benchmark such as a no-position policy gives an interpretable zero for a market-neutral experiment.</p>
+<p><strong>Worked example.</strong> Two methods earn 20 and 18 gross, with costs 8 and 3 respectively. They earn 12 and 15 net.</p>
+<p><strong>Try it.</strong> Which method makes more net P&amp;L, and by how much?</p>
+<details><summary>Check your answer</summary><p>The second makes 3 more net despite earning 2 less gross.</p></details>
+</article>
+<article class="lesson" id="lesson-9-2-3">
+<h4>Find where the result changes</h4>
+<p>For fixed fills and a linear per-unit cost, solve break-even as gross edge divided by chargeable traded volume. If higher costs or delays alter the fills themselves, rerun the execution model.</p>
+<p><strong>Worked example.</strong> Gross edge 24 and traded volume 80 imply a break-even charge of 0.30 per unit under the fixed-fill assumption.</p>
+<p><strong>Try it.</strong> Would a one-day delay necessarily have an equivalent fixed per-unit cost?</p>
+<details><summary>Check your answer</summary><p>No. It can change the price path earned by the positions and sometimes changes which trades happen.</p></details>
+</article></section>
+<section class="lab" aria-labelledby="lab-9">
+<h3 id="lab-9">Lab · Audit a strategy with delayed fills</h3>
+<p>Trace the supplied delay example by hand. Compare executable and instantaneous timing conventions, then vary costs. Submit a table of signals, fills, positions, P&amp;L, and the smallest cost that removes the observed gross edge where it is positive.</p>
+
+<p>Unzip the <a href="quant-research-labs.zip" download>Python lab pack</a>, open a terminal in the extracted directory, and run:</p>
+<pre><code>python3 run.py 9</code></pre>
+</section></section></div>
+</div>
+</main>
+<footer><a href="https://github.com/snowch/quant-research-lab">Course source on GitHub</a></footer>
+</body>
+</html>

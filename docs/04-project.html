@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Integrated Research Project · Quant Research Lab</title>
+<link rel="stylesheet" href="course.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="brand" href="index.html">Quant Research Lab</a>
+    <a href="https://snowch.github.io/labs/">Books, Labs &amp; Courses</a>
+  </div>
+</header>
+<nav class="topnav" aria-label="Course parts">
+  <a href="index.html">Overview</a><a href="00-primer.html">Primer</a><a href="01-foundations.html">Part I</a><a href="02-finance.html">Part II</a><a href="03-research.html">Part III</a><a href="04-project.html" aria-current="page">Part IV</a>
+</nav>
+<main id="main">
+<header class="intro">
+  <h1>Integrated Research Project</h1>
+  <p>Weeks 10–12. Use the pricing and hedging tools from Part II and the chronological evaluation from Part III to test whether a volatility forecast improves a hedge.</p>
+</header>
+<div class="page-grid">
+<nav class="sidebar" aria-label="Modules in this part"><a href="#module-10">10. Does a volatility forecast improve a hedge?</a></nav>
+<div class="content"><section class="module" id="module-10"><h2>10. Does a volatility forecast improve a hedge?</h2><section class="chapter" id="chapter-10-1"><h3>10.1 Design and freeze the study</h3>
+<article class="lesson" id="lesson-10-1-1">
+<h4>Write a falsifiable research claim</h4>
+<p>Define who takes the option position, what the hedge can observe, what is changed by the forecast, and which outcome would support the claim. Forecast the physical path separately from the pricing model used to calculate delta.</p>
+<p><strong>Worked example.</strong> An example claim is that a trailing variance estimate reduces mean absolute terminal P&amp;L for a short call hedged on the same rebalance schedule, with the same traded option premium.</p>
+<p><strong>Try it.</strong> Which comparison isolates changing the volatility input?</p>
+<details><summary>Check your answer</summary><p>Use the same paths, premium, dates, cost model, and initial information for both policies. Change only the rule for updating the delta volatility input.</p></details>
+</article>
+<article class="lesson" id="lesson-10-1-2">
+<h4>Choose metrics and failure criteria in advance</h4>
+<p>Name one primary loss and one or two diagnostic measures. Specify the size of a worthwhile improvement, the cost assumption, and the circumstances that would justify revising the rule.</p>
+<p><strong>Worked example.</strong> A protocol might require at least 0.15 per option lower mean absolute P&amp;L and no increase in average loss among the worst 5% of outcomes.</p>
+<p><strong>Try it.</strong> If absolute P&amp;L improves by 0.10 but the threshold was 0.15, how should you report it?</p>
+<details><summary>Check your answer</summary><p>State the measured improvement and report that it fell short of the declared criterion.</p></details>
+</article>
+<article class="lesson" id="lesson-10-1-3">
+<h4>Verify accounting and information timing</h4>
+<p>Before touching reserved data, test the strategy on a short path with known cash flows and mutate future observations to check earlier decisions. Record parameters, seed allocation, and code version in a frozen protocol.</p>
+<p><strong>Worked example.</strong> If day 7 is the decision time, changing prices from day 8 onward should leave the day-7 desired position unchanged.</p>
+<p><strong>Try it.</strong> Describe a second invariant to test on a zero-cost hedge.</p>
+<details><summary>Check your answer</summary><p>On the same path, matching positions, initial cash, and terminal payoff must give matching terminal P&amp;L.</p></details>
+</article></section><section class="chapter" id="chapter-10-2"><h3>10.2 Run, interpret, and defend</h3>
+<article class="lesson" id="lesson-10-2-1">
+<h4>Run the paired holdout comparison</h4>
+<p>For each reserved path, run both policies and take a pathwise difference of the primary metric. Report a mean difference and its uncertainty using independent paths as the sampling unit.</p>
+<p><strong>Worked example.</strong> If fixed minus adaptive absolute P&amp;L produces differences 0.2, −0.1 and 0.4, the mean improvement is about 0.167 per option.</p>
+<p><strong>Try it.</strong> Why is treating all daily hedge marks as independent evidence misleading?</p>
+<details><summary>Check your answer</summary><p>Marks on one path share history. The policy comparison measures one terminal result per path.</p></details>
+</article>
+<article class="lesson" id="lesson-10-2-2">
+<h4>Distinguish the planned result from exploration</h4>
+<p>Keep the primary result under the frozen protocol. Label later tuning, regime slicing, and cost changes as follow-up analyses. Track which changes would need a new reserved scenario.</p>
+<p><strong>Worked example.</strong> A post-hoc shorter window looks better on the same holdout. Its result is a new hypothesis to evaluate on a fresh set of paths.</p>
+<p><strong>Try it.</strong> If a holdout result is weak, can you change configurations and still call the new result the original test?</p>
+<details><summary>Check your answer</summary><p>No. Report the original result and separate the exploratory result from a new predeclared confirmation.</p></details>
+</article>
+<article class="lesson" id="lesson-10-2-3">
+<h4>Make the result reproducible and defend the decision</h4>
+<p>Provide a clean run command, configuration, recorded seeds, raw paired results, and the memo. A reviewer should be able to recompute the headline measure and trace it to the data and protocol.</p>
+<p><strong>Worked example.</strong> A memo can conclude that the adaptive policy reduced average magnitude but worsened downside in jump scenarios enough to fail a stated condition.</p>
+<p><strong>Try it.</strong> What evidence would lead you to revise that conclusion?</p>
+<details><summary>Check your answer</summary><p>A specified follow-up with sufficient independent paths and a predeclared scenario or policy change that addresses the observed failure.</p></details>
+</article></section>
+<section class="lab" aria-labelledby="lab-10">
+<h3 id="lab-10">Lab · Submit a volatility-hedging research study</h3>
+<p>Week 10: complete and freeze a protocol using development paths. Week 11: use a reviewer-assigned or reserved seed and save the paired CSV and summary. Week 12: submit a rerun command, raw results, and a two-page memo. Grade research design, maths and accounting, reproducibility, and interpretation equally. A defensible decision to abandon the idea can earn full marks.</p>
+<p><a href="labs/protocol.txt" download>Download the research protocol</a></p><p>For the reserved evaluation, supply your assigned seed and save the raw data.</p><pre><code>python3 run.py 10 --phase holdout --seed RESERVED_SEED --csv paired.csv</code></pre><p>Replace <code>RESERVED_SEED</code> with the integer assigned for your study.</p>
+<p>Unzip the <a href="quant-research-labs.zip" download>Python lab pack</a>, open a terminal in the extracted directory, and run:</p>
+<pre><code>python3 run.py 10</code></pre>
+</section></section></div>
+</div>
+</main>
+<footer><a href="https://github.com/snowch/quant-research-lab">Course source on GitHub</a></footer>
+</body>
+</html>
