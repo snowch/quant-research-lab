@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantitative Foundations · Quant Research Lab</title>
+<link rel="stylesheet" href="course.css">
+<script src="experiment.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="brand" href="index.html">Quant Research Lab</a>
+    <a href="https://snowch.github.io/labs/">Books, Labs &amp; Courses</a>
+  </div>
+</header>
+<nav class="topnav" aria-label="Course parts">
+  <a href="index.html">Overview</a><a href="00-primer.html">Primer</a><a href="01-foundations.html" aria-current="page">Part I</a><a href="02-finance.html">Part II</a><a href="03-research.html">Part III</a><a href="04-project.html">Part IV</a>
+</nav>
+<main id="main">
+<header class="intro">
+  <h1>Quantitative Foundations</h1>
+  <p>Weeks 1–3. Start with algebra and the ability to read a short Python function. Build a ledger and use a controlled market to show how a research search can manufacture evidence.</p>
+</header>
+<div class="page-grid">
+<nav class="sidebar" aria-label="Modules in this part"><a href="#module-1">1. Returns and P&amp;L</a><a href="#module-2">2. Probability and simulation</a><a href="#module-3">3. Estimation and false discoveries</a></nav>
+<div class="content"><section class="module" id="module-1"><h2>1. Returns and P&amp;L</h2><section class="chapter" id="chapter-1-1"><h3>1.1 From prices to wealth</h3>
+<article class="lesson" id="lesson-1-1-1">
+<h4>Calculate simple and log returns</h4>
+<p>Simple return is new price divided by old price minus one. Log return is the logarithm of that price ratio and requires positive prices. Include distributions when measuring a total return.</p>
+<p><strong>Worked example.</strong> A move from 80 to 88 gives 10% simple return and ln(1.10), about 9.53%, in log units. A £2 distribution would raise the simple total return to 12.5%.</p>
+<p><strong>Try it.</strong> Work out the simple return from 88 back to 80 and the sum of the two log price returns.</p>
+<details><summary>Check your answer</summary><p>The simple return is about −9.09%. The log returns cancel exactly.</p></details>
+</article>
+<article class="lesson" id="lesson-1-1-2">
+<h4>Compound a wealth path</h4>
+<p>Multiply gross return factors to get terminal wealth. A negative percentage uses the wealth left after the previous move, which explains why equal-sized gains and losses fail to cancel.</p>
+<p><strong>Worked example.</strong> Starting at £100, a 20% gain followed by a 20% loss gives 100 × 1.20 × 0.80 = £96.</p>
+<p><strong>Try it.</strong> Find the gain needed to restore £96 to £100.</p>
+<details><summary>Check your answer</summary><p>100 / 96 − 1, or about 4.17%.</p></details>
+</article>
+<article class="lesson" id="lesson-1-1-3">
+<h4>Distinguish average return from growth</h4>
+<p>The arithmetic mean describes the average observed simple return. The geometric rate describes a constant rate producing the observed terminal wealth. Annualising a rate requires a frequency convention and a stated interpretation.</p>
+<p><strong>Worked example.</strong> For +20% and −20%, the arithmetic mean is zero. The geometric mean is sqrt(0.96) − 1, about −2.02% per period.</p>
+<p><strong>Try it.</strong> Compare constant 1% returns over two months with returns of +11% and −9%. Both average 1%.</p>
+<details><summary>Check your answer</summary><p>The factors are 1.0201 and 1.0101. Equal arithmetic means can produce different wealth.</p></details>
+</article></section><section class="chapter" id="chapter-1-2"><h3>1.2 From trades to P&amp;L</h3>
+<article class="lesson" id="lesson-1-2-1">
+<h4>Mark positions to market</h4>
+<p>Equity equals cash plus position times mark price. Mark-to-market P&amp;L records changes even before a position is closed. With a constant position, the contribution from a price move is quantity times price change.</p>
+<p><strong>Worked example.</strong> A short position of 3 shares gains £6 when the price falls from £12 to £10, before any financing or trading costs.</p>
+<p><strong>Try it.</strong> Compute the price-move P&amp;L for a long position of 3 under the same marks.</p>
+<details><summary>Check your answer</summary><p>−£6. The long and short change signs.</p></details>
+</article>
+<article class="lesson" id="lesson-1-2-2">
+<h4>Reconcile cash, fees, and holdings</h4>
+<p>A buy adds quantity and deducts execution value plus fees from cash. Selling uses negative trade quantity. Marking at the execution price immediately after trading leaves equity lower by the fee.</p>
+<p><strong>Worked example.</strong> Start with £100 cash. Buy two shares at £10 with a £1 fee. Cash is £79, shares are 2, and marked equity is £99.</p>
+<p><strong>Try it.</strong> Mark at £12, then sell one share at that price with a £1 fee. Reconcile cash and equity.</p>
+<details><summary>Check your answer</summary><p>Cash £90, one share worth £12, equity £102. Net P&amp;L is £2.</p></details>
+</article>
+<article class="lesson" id="lesson-1-2-3">
+<h4>Measure drawdown</h4>
+<p>At each observation, drawdown is the fractional fall from the running equity peak. Maximum drawdown is the largest of those falls. Set the starting equity and sampling interval explicitly.</p>
+<p><strong>Worked example.</strong> Equity 100, 120, 90, 110 has a 25% maximum drawdown from 120 to 90.</p>
+<p><strong>Try it.</strong> Compare that path with 100, 103, 105, 110. Which risk statistic distinguishes them?</p>
+<details><summary>Check your answer</summary><p>Maximum drawdown is 25% versus 0%, despite identical start and end equity.</p></details>
+</article></section>
+<section class="lab" aria-labelledby="lab-1">
+<h3 id="lab-1">Lab · Reconcile a three-trade ledger</h3>
+<p>Run the built-in ledger. Verify each cash and position change by hand. Change the second mark and double the fees. Submit a cash, quantity, equity, and drawdown table with an explanation of how you checked it. Top marks require the fee invariant at an unchanged execution mark.</p>
+
+<p>Unzip the <a href="quant-research-labs.zip" download>Python lab pack</a>, open a terminal in the extracted directory, and run:</p>
+<pre><code>python3 run.py 1</code></pre>
+</section></section><section class="module" id="module-2"><h2>2. Probability and simulation</h2><section class="chapter" id="chapter-2-1"><h3>2.1 Model uncertainty</h3>
+<article class="lesson" id="lesson-2-1-1">
+<h4>Define one trial</h4>
+<p>A trial includes all draws required by the question. An outcome is a completed realisation of that trial. Count repeats at the level of the trial rather than at the level of its components.</p>
+<p><strong>Worked example.</strong> For two independent fair coins, HH, HT, TH and TT are equally likely outcomes of one paired trial.</p>
+<p><strong>Try it.</strong> Define a trial for the probability that total P&amp;L from a two-asset portfolio is negative.</p>
+<details><summary>Check your answer</summary><p>One joint draw of both returns followed by one portfolio P&amp;L calculation.</p></details>
+</article>
+<article class="lesson" id="lesson-2-1-2">
+<h4>Condition and take expectations</h4>
+<p>Conditional probability restricts the sample space to a known event. Expected value weights each possible payoff by its probability. Conditional expectation uses the updated probabilities for the restricted sample space.</p>
+<p><strong>Worked example.</strong> With two fair coins, the chance of HH given at least one head is 1/3. Conditional on that event, the average number of heads is 4/3.</p>
+<p><strong>Try it.</strong> A position pays £5 on HH and loses £1 otherwise. Calculate its unconditional expectation.</p>
+<details><summary>Check your answer</summary><p>0.25 × 5 − 0.75 × 1 = £0.50.</p></details>
+</article>
+<article class="lesson" id="lesson-2-1-3">
+<h4>Include dependence in portfolio variance</h4>
+<p>For weights a and b, variance equals a²Var(X) + b²Var(Y) + 2abCov(X,Y). Dependence matters even when the individual return distributions are unchanged.</p>
+<p><strong>Worked example.</strong> For equal weights and both daily volatilities 2%, portfolio volatility is about 1.41% at correlation zero and 2% at correlation one.</p>
+<p><strong>Try it.</strong> What happens if correlation is −1 with the same equal weights and volatilities?</p>
+<details><summary>Check your answer</summary><p>Portfolio variance is zero because the centred returns cancel exactly.</p></details>
+</article></section><section class="chapter" id="chapter-2-2"><h3>2.2 Check a Monte Carlo result</h3>
+<article class="lesson" id="lesson-2-2-1">
+<h4>Solve a small case exactly</h4>
+<p>Enumerate outcomes when the model is small enough. Use the exact result to catch sign, payout, or dependency errors in simulated trials.</p>
+<p><strong>Worked example.</strong> If two independent fair coins each add £1 on heads and subtract £1 on tails, a negative sum occurs only on TT, with probability 1/4.</p>
+<p><strong>Try it.</strong> Change the rule so that zero counts as a loss. Predict the new event frequency before simulating.</p>
+<details><summary>Check your answer</summary><p>3/4. TT, HT, and TH qualify.</p></details>
+</article>
+<article class="lesson" id="lesson-2-2-2">
+<h4>Separate spread from simulation error</h4>
+<p>The sample standard deviation describes the spread of individual draws. Standard error for an independent sample mean decreases as 1 / sqrt(n).</p>
+<p><strong>Worked example.</strong> If trial outcomes have standard deviation £4, the approximate standard error of the mean is £0.40 at 100 trials.</p>
+<p><strong>Try it.</strong> How many trials reduce that standard error to £0.10?</p>
+<details><summary>Check your answer</summary><p>1,600 trials, sixteen times the original count.</p></details>
+</article>
+<article class="lesson" id="lesson-2-2-3">
+<h4>Budget for rare losses</h4>
+<p>For n independent trials of an event with probability p, the hit count has mean np and standard deviation sqrt(np(1 − p)). Zero hits can occur even when the event is real.</p>
+<p><strong>Worked example.</strong> If p = 0.001, the chance of zero hits in 1,000 trials is (0.999)^1000, about 36.8%.</p>
+<p><strong>Try it.</strong> Estimate the standard error of a frequency from 10,000 trials when p is 1%.</p>
+<details><summary>Check your answer</summary><p>About 0.001, or 0.10 percentage points. That is roughly 10% of the event probability.</p></details>
+</article></section>
+<section class="lab" aria-labelledby="lab-2">
+<h3 id="lab-2">Lab · Estimate a portfolio loss frequency</h3>
+<p>Compare a seeded two-asset simulation with the exact probability. Use three trial counts and report uncertainty for each. Then change the dependence while holding each asset&#x27;s marginal distribution fixed. Submit the script, output, and a precision budget for a rarer event.</p>
+
+<p>Unzip the <a href="quant-research-labs.zip" download>Python lab pack</a>, open a terminal in the extracted directory, and run:</p>
+<pre><code>python3 run.py 2</code></pre>
+</section></section><section class="module" id="module-3"><h2>3. Estimation and false discoveries</h2><section class="chapter" id="chapter-3-1"><h3>3.1 Estimate a relationship</h3>
+<article class="lesson" id="lesson-3-1-1">
+<h4>Fit a least-squares slope</h4>
+<p>With an intercept, the slope is the sum of centred cross-products divided by the sum of squared centred predictors. This minimises squared vertical residuals when the predictor varies.</p>
+<p><strong>Worked example.</strong> For x = (−1, 0, 1) and y = (0, 1, 3), slope = 3/2 and intercept = 4/3.</p>
+<p><strong>Try it.</strong> Add 10 to every y value and refit. Predict which parameter changes.</p>
+<details><summary>Check your answer</summary><p>The intercept increases by 10. Centred y values and the slope are unchanged.</p></details>
+</article>
+<article class="lesson" id="lesson-3-1-2">
+<h4>Interpret coefficient uncertainty</h4>
+<p>A confidence interval comes from a sampling model. Standard independent-error calculations can misstate uncertainty if observations cluster or their errors vary over time.</p>
+<p><strong>Worked example.</strong> An estimate of 0.30 with standard error 0.10 gives an approximate normal 95% interval of 0.104 to 0.496 under the assumed model.</p>
+<p><strong>Try it.</strong> Double the standard error to reflect a less precise design. Does the approximate interval still exclude zero?</p>
+<details><summary>Check your answer</summary><p>No. It becomes roughly −0.092 to 0.692.</p></details>
+</article>
+<article class="lesson" id="lesson-3-1-3">
+<h4>Compare statistical and economic effects</h4>
+<p>Translate an estimated effect into the units of the decision. Trading costs, turnover, and scaling affect whether a detectable signal is financially material.</p>
+<p><strong>Worked example.</strong> A strategy earns an estimated 4 basis points gross per round trip and costs 6 basis points. Estimated net P&amp;L is −2 basis points per round trip.</p>
+<p><strong>Try it.</strong> What is the largest cost consistent with positive estimated net P&amp;L in this example?</p>
+<details><summary>Check your answer</summary><p>Any cost below 4 basis points. At 4 basis points the estimate breaks even.</p></details>
+</article></section><section class="chapter" id="chapter-3-2"><h3>3.2 Search and validate</h3>
+<article class="lesson" id="lesson-3-2-1">
+<h4>Count chances to find a false positive</h4>
+<p>If m correctly calibrated null tests are independent, the probability of at least one rejection at level α is 1 − (1 − α)^m.</p>
+<p><strong>Worked example.</strong> For 20 tests at 5%, the probability is about 64.2%. This probability describes the search across tests.</p>
+<p><strong>Try it.</strong> Predict the corresponding probability for 100 tests before running the lab.</p>
+<details><summary>Check your answer</summary><p>About 99.4%.</p></details>
+</article>
+<article class="lesson" id="lesson-3-2-2">
+<h4>Change the dependence between candidates</h4>
+<p>Sharing a common component makes candidate scores statistically dependent. With perfectly identical candidates a collection behaves like a single test. A Bonferroni cutoff of α/m bounds the chance of any false rejection by α using a sum of probabilities, even under dependence.</p>
+<p><strong>Worked example.</strong> For m = 100, a family-wise error target of 5% gives a Bonferroni per-test level of 0.0005.</p>
+<p><strong>Try it.</strong> Compare the unadjusted search at correlation zero and one. Which endpoint can you predict without simulation?</p>
+<details><summary>Check your answer</summary><p>Both. Roughly 99.4% for independent tests and 5% when all scores are identical.</p></details>
+</article>
+<article class="lesson" id="lesson-3-2-3">
+<h4>Freeze the selected rule before validation</h4>
+<p>Use the training sample to select a candidate and its direction. Apply that fixed selection once to independent data. Repeatedly changing the rule after seeing holdout results turns the holdout into development data.</p>
+<p><strong>Worked example.</strong> A training winner with an absolute score above 1.96 typically has a far less extreme fresh score in a null market. The selected candidate still has a standard normal score under this experiment&#x27;s independent holdout.</p>
+<p><strong>Try it.</strong> Explain why evaluating every candidate on the holdout and picking a new winner changes the expected error rate.</p>
+<details><summary>Check your answer</summary><p>It repeats a multiple-test search. The 5% single-test reference no longer describes the decision.</p></details>
+</article></section>
+<section class="lab" aria-labelledby="lab-3">
+<h3 id="lab-3">Lab · Find a signal in a market with no signal</h3>
+<p>Use the dedicated false-discovery investigation. Compare analytic expectations and seeded results for independent and correlated candidates. Freeze the candidate and direction before a fresh test. Submit a short memo explaining what a winning training score supports.</p>
+<section class="experiment" aria-labelledby="experiment-title">
+<h3 id="experiment-title">Run the null search in your browser</h3>
+<p>Each trial generates fresh normal test scores under the null. The training search picks the largest absolute score, while the independent holdout tests one frozen candidate.</p>
+<form id="experiment">
+  <label>Candidates <input name="candidates" type="number" min="1" max="500" value="100" required></label>
+  <label>Correlation <input name="correlation" type="number" min="0" max="1" step="0.05" value="0" required></label>
+  <label>Seed <input name="seed" type="number" min="0" max="4294967295" value="42" required></label>
+  <button type="submit">Run 1,000 trials</button>
+</form>
+<p id="experiment-result" role="status">Predict both rates before running the experiment.</p>
+<noscript><p>Use the Python command below to run this experiment.</p></noscript>
+</section>
+<p>Unzip the <a href="quant-research-labs.zip" download>Python lab pack</a>, open a terminal in the extracted directory, and run:</p>
+<pre><code>python3 run.py 3</code></pre>
+</section></section></div>
+</div>
+</main>
+<footer><a href="https://github.com/snowch/quant-research-lab">Course source on GitHub</a></footer>
+</body>
+</html>

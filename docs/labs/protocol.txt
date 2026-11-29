@@ -1,0 +1,26 @@
+QUANT RESEARCH LAB — CAPSTONE PROTOCOL
+
+Name and date:
+Repository commit:
+Question and falsifiable claim:
+
+Hypotheses and policies
+- Fixed hedge volatility:
+- Adaptive lookback and volatility floor:
+- Rebalance interval, option contract, premium and transaction-cost assumptions:
+- Information observable when a position is set:
+
+Design
+- Development seeds already seen:
+- Reserved seed assignment (record prior to holdout without inspecting its results):
+- Number of independent paths and justification:
+- Primary loss and minimum worthwhile improvement:
+- Secondary risk and cost measures and rejection/revision criteria:
+- Accounting invariant, timing check, and baseline checks:
+
+Frozen command:
+Location of raw paired CSV:
+
+Write the memo after evaluation. Report the protocol result first. Describe
+departures and exploratory follow-ups separately, and recommend whether to
+advance, revise, or abandon the policy.
