@@ -33,12 +33,12 @@ def forecast_lab(seed):
     for window in (5, 20):
         calm, stressed = [], []
         for target, forecasts in variance_forecasts(returns, window, training_days=40):
-            error = tuple(abs(prediction - returns[target] ** 2) for prediction in forecasts)
+            error = tuple((prediction - returns[target] ** 2) ** 2 for prediction in forecasts)
             bucket = calm if target < days // 2 else stressed
             bucket.append(error)
         for label, errors in (("calm", calm), ("stress", stressed)):
-            values = ", ".join(f"{mean(series):.7f}" for series in zip(*errors))
-            print(f"Window {window:>2} {label:>6}: MAE (fixed, rolling, expanding) {values}")
+            values = ", ".join(f"{mean(series):.3e}" for series in zip(*errors))
+            print(f"Window {window:>2} {label:>6}: MSE (fixed, rolling, expanding) {values}")
 
 
 def execute(prices, delay, cost_per_share):

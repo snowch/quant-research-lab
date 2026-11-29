@@ -49,7 +49,7 @@
 </article></section><section class="chapter" id="chapter-8-2"><h3>8.2 Evaluate a forecast</h3>
 <article class="lesson" id="lesson-8-2-1">
 <h4>Define target, horizon, and baseline</h4>
-<p>Write down the forecast origin, the observations available at that time, and the future interval being predicted. Choose a simple baseline and a metric that matches the decision.</p>
+<p>Write down the forecast origin, the observations available at that time, and the future interval being predicted. Choose a simple baseline and a metric that matches the target. Squared forecast error targets the conditional mean of squared returns, while absolute error targets their conditional median.</p>
 <p><strong>Worked example.</strong> At the close of day t, use observed returns through t to predict squared return on day t+1. A fixed training-period variance is a baseline.</p>
 <p><strong>Try it.</strong> For a five-day target, why can neighbouring errors be statistically dependent?</p>
 <details><summary>Check your answer</summary><p>Consecutive five-day targets share four realised days, even when individual daily observations are independent.</p></details>
