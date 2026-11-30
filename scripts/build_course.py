@@ -87,10 +87,21 @@ DEMO = """<section class="experiment" aria-labelledby="experiment-title">
 </section>"""
 
 
-def render_part(rows):
+def read_teaching(path):
+    records = {}
+    for line_number, row in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        key, *fields = row.split("|")
+        if len(fields) != 4 or not all(fields) or key in records:
+            raise ValueError(f"{path}:{line_number}: invalid teaching record for {key}")
+        records[key] = tuple(escape(value) for value in fields)
+    return records
+
+
+def render_part(rows, teaching):
     parts_html = []
     sidebar = []
     lesson_number = 0
+    used = set()
     chapter_open = False
     module_open = False
     for kind, fields, module, chapter in rows[1:]:
@@ -104,28 +115,43 @@ def render_part(rows):
             number, title = safe
             title = f"{number}. {title}" if number != "0" else title
             parts_html.append(f'<section class="module" id="module-{number}"><h2>{title}</h2>')
-            sidebar.append(f'<a href="#module-{number}">{title}</a>')
+            sidebar.append(f'<a class="module-link" href="#module-{number}">{title}</a>')
             module_open = True
         elif kind == "chapter":
             number, title = safe
             chapter_id = number.lower().replace(".", "-")
             parts_html.append(f'<section class="chapter" id="chapter-{chapter_id}"><h3>{number} {title}</h3>')
+            sidebar.append(f'<a class="chapter-link" href="#chapter-{chapter_id}">{number} {title}</a>')
             chapter_open = True
             lesson_number = 0
         elif kind == "lesson":
             title, explanation, example, task, answer = safe
             lesson_number += 1
             anchor = f"lesson-{chapter.lower().replace('.', '-')}-{lesson_number}"
+            key = f"{chapter}.{lesson_number}"
+            derivation, interpretation, problem, solution = teaching[key]
+            used.add(key)
             parts_html.append(f"""
 <article class="lesson" id="{anchor}">
 <h4>{title}</h4>
 <p>{explanation}</p>
+<p>{derivation}</p>
+<div class="worked-example">
 <p><strong>Worked example.</strong> {example}</p>
-<p><strong>Try it.</strong> {task}</p>
-<details><summary>Check your answer</summary><p>{answer}</p></details>
+<p>{interpretation}</p>
+</div>
+<p><strong>Quick check.</strong> {task}</p>
+<details><summary>See the answer</summary><p>{answer}</p></details>
+<p><strong>Independent practice.</strong> {problem}</p>
+<details><summary>See the worked solution</summary><p>{solution}</p></details>
 </article>""")
         elif kind == "lab":
             title, task = safe
+            key = f"lab-{module}"
+            setup, investigation, submission, checks = teaching[key]
+            example_file = ROOT / "course" / "walkthroughs" / f"{int(module):02}.py"
+            walkthrough = escape(example_file.read_text(encoding="utf-8"))
+            used.add(key)
             bonus = ""
             if module == "3":
                 bonus = DEMO
@@ -143,11 +169,24 @@ def render_part(rows):
 {bonus}
 <p>Unzip the <a href="quant-research-labs.zip" download>Python lab pack</a>, open a terminal in the extracted directory, and run:</p>
 <pre><code>python3 run.py {module}</code></pre>
+<details class="code-walkthrough">
+<summary>Study a worked investigation in Python</summary>
+<p>Read the comments and predict the output. Run <code>python3 example-{int(module):02}.py</code> from the unpacked lab directory.</p>
+<pre><code>{walkthrough}</code></pre>
+</details>
+<ol class="lab-steps">
+<li><strong>Establish a baseline.</strong> {setup}</li>
+<li><strong>Run a controlled investigation.</strong> {investigation}</li>
+<li><strong>Submit your evidence.</strong> {submission}</li>
+</ol>
+<details><summary>Checks and interpretation</summary><p>{checks}</p></details>
 </section>""")
     if chapter_open:
         parts_html.append("</section>")
     if module_open:
         parts_html.append("</section>")
+    if unused := teaching.keys() - used:
+        raise ValueError(f"Teaching records do not match lesson or lab IDs: {sorted(unused)}")
     return "".join(parts_html), '<nav class="sidebar" aria-label="Modules in this part">' + "".join(sidebar) + "</nav>"
 
 
@@ -170,15 +209,16 @@ def build():
     for slug, label, title in parts:
         rows = modules[slug]
         _, _, subtitle = rows[0][1]
-        content, sidebar = render_part(rows)
+        teaching = read_teaching(ROOT / "course" / "teaching" / f"{slug}.txt")
+        content, sidebar = render_part(rows, teaching)
         pages[f"{slug}.html"] = render_page(title, title, subtitle, slug, parts, content, sidebar,
                                            demo=slug == "01-foundations")
         cards.append(f'<li><p>{escape(label)}</p><h3><a href="{slug}.html">{escape(title)}</a></h3>'
                      f'<p>{escape(subtitle)}</p></li>')
     index = f"""<section class="start" aria-labelledby="start-title">
 <h2 id="start-title">Start here</h2>
-<p>Take the primer if you need a refresh on Python and algebra. In each lesson, work the example, make a prediction, and check your reasoning. Each module has a Python lab with an independent task.</p>
-<p>The four parts span 10 modules, 20 chapters and 60 core lessons. Allow 12 weeks at roughly 6–8 hours per week.</p>
+<p>Take the primer if you need a refresh on Python and algebra. In each lesson, follow the derivation, work the example, then tackle the independent problem before opening the solution. Each module closes with a guided Python investigation and a submission brief.</p>
+<p>The four parts span 10 modules, 20 chapters and 60 core lessons. Use the 12-week sequence as a suggested pace. Set aside time for exercises, code changes and writing up each investigation.</p>
 <p><a class="primary" href="01-foundations.html">Start Part I</a>
 <a href="quant-research-labs.zip" download>Download the Python labs</a></p>
 <p>Use Python 3.10 or later. The scripts use the standard library and generate their own synthetic data.</p>
@@ -202,6 +242,8 @@ def build_pack():
         for path in sorted((DOCS / "labs").iterdir()):
             if path.suffix in (".py", ".txt"):
                 pack.writestr(ZipInfo(path.name), path.read_bytes(), compress_type=ZIP_DEFLATED)
+        for path in sorted((ROOT / "course" / "walkthroughs").glob("*.py")):
+            pack.writestr(ZipInfo(f"example-{path.name}"), path.read_bytes(), compress_type=ZIP_DEFLATED)
     return archive.getvalue()
 
 

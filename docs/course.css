@@ -31,12 +31,19 @@ h3 { font-size: 1.28rem; }
 h4 { font-size: 1.15rem; }
 .page-grid { display: grid; grid-template-columns: minmax(9rem, 15rem) minmax(0, 1fr); gap: clamp(1rem, 4vw, 3rem); align-items: start; }
 .page-grid.single { grid-template-columns: minmax(0, 1fr); }
-.sidebar { display: grid; gap: .75rem; padding-top: 1.75rem; }
+.sidebar { display: grid; gap: .3rem; padding-block: 1.5rem; }
+.sidebar .module-link { margin-top: .6rem; font-weight: 650; }
+.sidebar .chapter-link { padding-inline-start: .7rem; font-size: .92rem; }
+@media (min-width: 62rem) and (min-height: 38rem) {
+  .sidebar { position: sticky; top: 0; max-height: 100vh; overflow: auto; }
+}
 .content { min-width: 0; padding-block: 1.75rem; }
 .module, .start { margin-bottom: 2.4rem; }
 .chapter { margin-block: 1.6rem; }
 .lesson { border: 1px solid var(--line); background: var(--surface); padding: clamp(1rem, 3vw, 1.5rem); border-radius: .55rem; margin-top: .9rem; }
 .lesson p { max-width: 72ch; }
+.worked-example { border-inline-start: .2rem solid var(--line); padding-inline-start: .85rem; }
+.lab-steps li + li { margin-top: .6rem; }
 details { background: var(--quiet); border-radius: .35rem; padding: .55rem .75rem; }
 details p { margin-block: .5rem .2rem; }
 summary { font-weight: 650; cursor: pointer; }

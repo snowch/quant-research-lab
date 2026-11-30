@@ -24,49 +24,85 @@
   <p>Weeks 10–12. Use the pricing and hedging tools from Part II and the chronological evaluation from Part III to test whether a volatility forecast improves a hedge.</p>
 </header>
 <div class="page-grid">
-<nav class="sidebar" aria-label="Modules in this part"><a href="#module-10">10. Does a volatility forecast improve a hedge?</a></nav>
+<nav class="sidebar" aria-label="Modules in this part"><a class="module-link" href="#module-10">10. Does a volatility forecast improve a hedge?</a><a class="chapter-link" href="#chapter-10-1">10.1 Design and freeze the study</a><a class="chapter-link" href="#chapter-10-2">10.2 Run, interpret, and defend</a></nav>
 <div class="content"><section class="module" id="module-10"><h2>10. Does a volatility forecast improve a hedge?</h2><section class="chapter" id="chapter-10-1"><h3>10.1 Design and freeze the study</h3>
 <article class="lesson" id="lesson-10-1-1">
 <h4>Write a falsifiable research claim</h4>
 <p>Define who takes the option position, what the hedge can observe, what is changed by the forecast, and which outcome would support the claim. Forecast the physical path separately from the pricing model used to calculate delta.</p>
+<p>Use a common short European call, a single traded premium and a fixed funding convention. In each policy define which price history can set the current hedge. The fixed policy always uses the initial volatility input. The adaptive policy calculates the annualised root mean square of recent log returns, using initial volatility until enough observations exist and a floor to avoid a near-zero input.</p>
+<div class="worked-example">
 <p><strong>Worked example.</strong> An example claim is that a trailing variance estimate reduces mean absolute terminal P&amp;L for a short call hedged on the same rebalance schedule, with the same traded option premium.</p>
-<p><strong>Try it.</strong> Which comparison isolates changing the volatility input?</p>
-<details><summary>Check your answer</summary><p>Use the same paths, premium, dates, cost model, and initial information for both policies. Change only the rule for updating the delta volatility input.</p></details>
+<p>The pricing model maps an assumed volatility into delta. The forecasting rule estimates the uncertainty of forthcoming spot moves from past realised returns. The research question is whether using that estimate changes the distribution of cost-inclusive terminal P&amp;L. Finding a smaller forecast error alone would not establish a better hedge.</p>
+</div>
+<p><strong>Quick check.</strong> Which comparison isolates changing the volatility input?</p>
+<details><summary>See the answer</summary><p>Use the same paths, premium, dates, cost model, and initial information for both policies. Change only the rule for updating the delta volatility input.</p></details>
+<p><strong>Independent practice.</strong> You propose an adaptive hedge using a five-day volatility target. Define an observable input, its target and a falsifiable hedge claim with a fixed premium.</p>
+<details><summary>See the worked solution</summary><p>One choice uses the last ten available daily log returns to forecast the mean squared daily return over the next five days. At identical premium, hedge dates, and costs it predicts an improvement of at least a declared amount in the primary cost-inclusive terminal loss on reserved paired paths.</p></details>
 </article>
 <article class="lesson" id="lesson-10-1-2">
 <h4>Choose metrics and failure criteria in advance</h4>
 <p>Name one primary loss and one or two diagnostic measures. Specify the size of a worthwhile improvement, the cost assumption, and the circumstances that would justify revising the rule.</p>
+<p>Declare the comparison as fixed-policy loss minus adaptive-policy loss, so positive means improvement. Name the main measure, acceptable downside or cost limits, and an uncertainty rule. Before evaluation, write down how to interpret a point estimate near zero, a clear failure, and an interval spanning the practical hurdle.</p>
+<div class="worked-example">
 <p><strong>Worked example.</strong> A protocol might require at least 0.15 per option lower mean absolute P&amp;L and no increase in average loss among the worst 5% of outcomes.</p>
-<p><strong>Try it.</strong> If absolute P&amp;L improves by 0.10 but the threshold was 0.15, how should you report it?</p>
-<details><summary>Check your answer</summary><p>State the measured improvement and report that it fell short of the declared criterion.</p></details>
+<p>Costs can move the result in a different direction from gross hedge error. List the unit of the proportional charge and the number of independent paths. Keep judgement secondary to the predeclared result: report any exploratory regime exclusions or modified thresholds as changes to the study.</p>
+</div>
+<p><strong>Quick check.</strong> If absolute P&amp;L improves by 0.10 but the threshold was 0.15, how should you report it?</p>
+<details><summary>See the answer</summary><p>State the measured improvement and report that it fell short of the declared criterion.</p></details>
+<p><strong>Independent practice.</strong> A protocol requires a mean improvement of at least 0.20 and no increase in 95% expected shortfall. The estimate is 0.26 with interval [0.05,0.47] and expected shortfall worsens by 0.10. Interpret it.</p>
+<details><summary>See the worked solution</summary><p>The point estimate clears the improvement threshold but its interval includes smaller gains. The downside condition fails, so the joint success rule is not met.</p></details>
 </article>
 <article class="lesson" id="lesson-10-1-3">
 <h4>Verify accounting and information timing</h4>
 <p>Before touching reserved data, test the strategy on a short path with known cash flows and mutate future observations to check earlier decisions. Record parameters, seed allocation, and code version in a frozen protocol.</p>
+<p>Use a short path where you can track the opening premium, funding, stock trades, fee, liquidation and payoff independently. Test equality when the volatility rules return the same input on every date. For timing, change the future suffix of a price path and check the target on a preceding date is unchanged. Freeze code version, seeds, and run command after those development checks.</p>
+<div class="worked-example">
 <p><strong>Worked example.</strong> If day 7 is the decision time, changing prices from day 8 onward should leave the day-7 desired position unchanged.</p>
-<p><strong>Try it.</strong> Describe a second invariant to test on a zero-cost hedge.</p>
-<details><summary>Check your answer</summary><p>On the same path, matching positions, initial cash, and terminal payoff must give matching terminal P&amp;L.</p></details>
+<p>The hedge runner receives only the price prefix through each rebalance. That models an immediate spot-mark rebalance with an explicit fee. It is a distinct, stated idealisation from the delayed close-fill strategy in Part III. Report the timing convention in your protocol.</p>
+</div>
+<p><strong>Quick check.</strong> Describe a second invariant to test on a zero-cost hedge.</p>
+<details><summary>See the answer</summary><p>On the same path, matching positions, initial cash, and terminal payoff must give matching terminal P&amp;L.</p></details>
+<p><strong>Independent practice.</strong> Your earliest allowed fill is one close after the signal. What change is needed before claiming the same-close baseline implements your intended policy?</p>
+<details><summary>See the worked solution</summary><p>Separate target formation from execution and queue targets until the next allowed close. Reconcile the cash and exposure on a tiny path, then rerun both policies with the same new convention.</p></details>
 </article></section><section class="chapter" id="chapter-10-2"><h3>10.2 Run, interpret, and defend</h3>
 <article class="lesson" id="lesson-10-2-1">
 <h4>Run the paired holdout comparison</h4>
 <p>For each reserved path, run both policies and take a pathwise difference of the primary metric. Report a mean difference and its uncertainty using independent paths as the sampling unit.</p>
+<p>For each synthetic path compute dᵢ=fixed absolute P&amp;L minus adaptive absolute P&amp;L. Average the paired dᵢ values. With independently generated paths, estimate the standard error by sample standard deviation of d divided by sqrt(n). The approximate normal interval in the starter uses 1.96 standard errors for sufficiently large n.</p>
+<div class="worked-example">
 <p><strong>Worked example.</strong> If fixed minus adaptive absolute P&amp;L produces differences 0.2, −0.1 and 0.4, the mean improvement is about 0.167 per option.</p>
-<p><strong>Try it.</strong> Why is treating all daily hedge marks as independent evidence misleading?</p>
-<details><summary>Check your answer</summary><p>Marks on one path share history. The policy comparison measures one terminal result per path.</p></details>
+<p>Do not compute the uncertainty as though the two arms used unrelated paths. Their outcomes co-move because they share market shocks. The paired comparison captures that dependence by taking a difference before estimating uncertainty. A small sample or heavy tails can weaken the approximation.</p>
+</div>
+<p><strong>Quick check.</strong> Why is treating all daily hedge marks as independent evidence misleading?</p>
+<details><summary>See the answer</summary><p>Marks on one path share history. The policy comparison measures one terminal result per path.</p></details>
+<p><strong>Independent practice.</strong> For five independent paired differences (0.4, 0.0, −0.2, 0.6, 0.2), calculate the mean and approximate standard error.</p>
+<details><summary>See the worked solution</summary><p>Mean is 0.20. Squared deviations sum to 0.40, so sample variance is 0.10. The standard error is sqrt(0.10/5)≈0.141. With only five observations, treat this as an illustrative estimate rather than a reliable normal interval.</p></details>
 </article>
 <article class="lesson" id="lesson-10-2-2">
 <h4>Distinguish the planned result from exploration</h4>
 <p>Keep the primary result under the frozen protocol. Label later tuning, regime slicing, and cost changes as follow-up analyses. Track which changes would need a new reserved scenario.</p>
+<p>Preserve the frozen command, dataset assignment, output and report before exploring alternative windows or jump regimes. Create a second section for changes motivated by what you saw. Give each promising alternative its own future comparison with a prespecified rule and fresh seed.</p>
+<div class="worked-example">
 <p><strong>Worked example.</strong> A post-hoc shorter window looks better on the same holdout. Its result is a new hypothesis to evaluate on a fresh set of paths.</p>
-<p><strong>Try it.</strong> If a holdout result is weak, can you change configurations and still call the new result the original test?</p>
-<details><summary>Check your answer</summary><p>No. Report the original result and separate the exploratory result from a new predeclared confirmation.</p></details>
+<p>This distinction lets you learn from the first run while keeping a truthful record of evidence. An unsuccessful result may reveal a valid engineering constraint, a false assumption, or inadequate power. A follow-up should name which explanation it tests and what result would matter.</p>
+</div>
+<p><strong>Quick check.</strong> If a holdout result is weak, can you change configurations and still call the new result the original test?</p>
+<details><summary>See the answer</summary><p>No. Report the original result and separate the exploratory result from a new predeclared confirmation.</p></details>
+<p><strong>Independent practice.</strong> The planned test fails on the full path set. After looking at results, you find the policy is better on large late price moves. How would you turn that into another test?</p>
+<details><summary>See the worked solution</summary><p>Report the original failure. Specify the late-move scenario and success metrics in advance in a separate study. Generate fresh paths, or if you propose a live trigger, define it using only information available before those moves.</p></details>
 </article>
 <article class="lesson" id="lesson-10-2-3">
 <h4>Make the result reproducible and defend the decision</h4>
 <p>Provide a clean run command, configuration, recorded seeds, raw paired results, and the memo. A reviewer should be able to recompute the headline measure and trace it to the data and protocol.</p>
+<p>A reviewer needs the exact starter or modified code, run command, Python version, phase and seed, and the raw path-level output. Starting from the CSV, compute the differences and primary summary without rerunning the simulator. Then rerun the command and compare the generated file with the archived results.</p>
+<div class="worked-example">
 <p><strong>Worked example.</strong> A memo can conclude that the adaptive policy reduced average magnitude but worsened downside in jump scenarios enough to fail a stated condition.</p>
-<p><strong>Try it.</strong> What evidence would lead you to revise that conclusion?</p>
-<details><summary>Check your answer</summary><p>A specified follow-up with sufficient independent paths and a predeclared scenario or policy change that addresses the observed failure.</p></details>
+<p>Write the memo around the claim, the comparison and the decision. Include uncertainty, execution assumptions, and one scenario where the conclusion is weakest. If the synthetic evidence favours a policy, an additional real-data or more realistic execution study would still be a separate question.</p>
+</div>
+<p><strong>Quick check.</strong> What evidence would lead you to revise that conclusion?</p>
+<details><summary>See the answer</summary><p>A specified follow-up with sufficient independent paths and a predeclared scenario or policy change that addresses the observed failure.</p></details>
+<p><strong>Independent practice.</strong> Your code reruns but the primary column in the memo is labeled adaptive minus fixed, while the CSV check uses fixed minus adaptive. What should you do?</p>
+<details><summary>See the worked solution</summary><p>Use the protocol&#x27;s declared sign, recompute the reported metrics and correct the label and conclusion. Document the discrepancy so the reviewer can distinguish a reporting error from a code or data change.</p></details>
 </article></section>
 <section class="lab" aria-labelledby="lab-10">
 <h3 id="lab-10">Lab · Submit a volatility-hedging research study</h3>
@@ -74,6 +110,43 @@
 <p><a href="labs/protocol.txt" download>Download the research protocol</a></p><p>For the reserved evaluation, supply your assigned seed and save the raw data.</p><pre><code>python3 run.py 10 --phase holdout --seed RESERVED_SEED --csv paired.csv</code></pre><p>Replace <code>RESERVED_SEED</code> with the integer assigned for your study.</p>
 <p>Unzip the <a href="quant-research-labs.zip" download>Python lab pack</a>, open a terminal in the extracted directory, and run:</p>
 <pre><code>python3 run.py 10</code></pre>
+<details class="code-walkthrough">
+<summary>Study a worked investigation in Python</summary>
+<p>Read the comments and predict the output. Run <code>python3 example-10.py</code> from the unpacked lab directory.</p>
+<pre><code>&quot;&quot;&quot;Recompute the headline result from the lab&#x27;s raw paired CSV.
+
+First run: python3 run.py 10 --phase development --csv development.csv
+Then run this snippet in the same directory. It uses only the recorded
+P&amp;L values. A second calculation independent of model code is useful
+when checking a research report or a column sign.
+&quot;&quot;&quot;
+
+import csv
+from math import sqrt
+from pathlib import Path
+from statistics import mean, stdev
+
+with Path(&quot;development.csv&quot;).open(newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as file:
+    rows = list(csv.DictReader(file))
+
+fixed = [abs(float(row[&quot;fixed_pnl&quot;])) for row in rows]
+adaptive = [abs(float(row[&quot;adaptive_pnl&quot;])) for row in rows]
+difference = [a - b for a, b in zip(fixed, adaptive)]
+average = mean(difference)
+se = stdev(difference) / sqrt(len(difference))
+print(f&quot;{len(difference)} pairs; fixed minus adaptive {average:+.3f}&quot;)
+print(f&quot;Approximate 95% interval: [{average - 1.96 * se:+.3f}, {average + 1.96 * se:+.3f}]&quot;)
+
+# Confirm that the estimate and interval match the development run.
+# For a reserved comparison, read the frozen holdout CSV instead.
+</code></pre>
+</details>
+<ol class="lab-steps">
+<li><strong>Establish a baseline.</strong> Fill in the downloadable protocol. Run development with seed 42 and save its CSV, then trace a short hand-check path and verify that identical hedge targets produce identical P&amp;L. Predeclare window, interval, cost, sample size, metrics, and the practical improvement hurdle.</li>
+<li><strong>Run a controlled investigation.</strong> Record which seeds you have already inspected. Ask a reviewer to assign the holdout seed or reserve a new one before use. Freeze the file and run command before the holdout. Compute the paired mean from the resulting CSV independently, then investigate one sensitivity as a labelled follow-up.</li>
+<li><strong>Submit your evidence.</strong> Submit the frozen protocol, source version, rerun command, path-level CSV, independent arithmetic check, and a two-page memo. Grade research design, accounting, reproducibility, and interpretation equally.</li>
+</ol>
+<details><summary>Checks and interpretation</summary><p>Two complete paths are sufficient to exercise CSV output but too few for a convincing interval. Same-path identical policies must have zero paired difference. With the same command and version, rerunning should reproduce the stored records exactly.</p></details>
 </section></section></div>
 </div>
 </main>

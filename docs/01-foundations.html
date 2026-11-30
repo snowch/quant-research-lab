@@ -24,49 +24,85 @@
   <p>Weeks 1–3. Start with algebra and the ability to read a short Python function. Build a ledger and use a controlled market to show how a research search can manufacture evidence.</p>
 </header>
 <div class="page-grid">
-<nav class="sidebar" aria-label="Modules in this part"><a href="#module-1">1. Returns and P&amp;L</a><a href="#module-2">2. Probability and simulation</a><a href="#module-3">3. Estimation and false discoveries</a></nav>
+<nav class="sidebar" aria-label="Modules in this part"><a class="module-link" href="#module-1">1. Returns and P&amp;L</a><a class="chapter-link" href="#chapter-1-1">1.1 From prices to wealth</a><a class="chapter-link" href="#chapter-1-2">1.2 From trades to P&amp;L</a><a class="module-link" href="#module-2">2. Probability and simulation</a><a class="chapter-link" href="#chapter-2-1">2.1 Model uncertainty</a><a class="chapter-link" href="#chapter-2-2">2.2 Check a Monte Carlo result</a><a class="module-link" href="#module-3">3. Estimation and false discoveries</a><a class="chapter-link" href="#chapter-3-1">3.1 Estimate a relationship</a><a class="chapter-link" href="#chapter-3-2">3.2 Search and validate</a></nav>
 <div class="content"><section class="module" id="module-1"><h2>1. Returns and P&amp;L</h2><section class="chapter" id="chapter-1-1"><h3>1.1 From prices to wealth</h3>
 <article class="lesson" id="lesson-1-1-1">
 <h4>Calculate simple and log returns</h4>
 <p>Simple return is new price divided by old price minus one. Log return is the logarithm of that price ratio and requires positive prices. Include distributions when measuring a total return.</p>
+<p>Let P₀ be the starting price, P₁ the ending price and D a cash distribution received during the interval. The change to a one-share investor is P₁ + D − P₀. Divide by the starting investment to obtain r = (P₁ + D)/P₀ − 1. For a price-only series set D to zero. For a series already adjusted for distributions, check the provider&#x27;s convention before adding D.</p>
+<div class="worked-example">
 <p><strong>Worked example.</strong> A move from 80 to 88 gives 10% simple return and ln(1.10), about 9.53%, in log units. A £2 distribution would raise the simple total return to 12.5%.</p>
-<p><strong>Try it.</strong> Work out the simple return from 88 back to 80 and the sum of the two log price returns.</p>
-<details><summary>Check your answer</summary><p>The simple return is about −9.09%. The log returns cancel exactly.</p></details>
+<p>A falling price around a distribution date can coexist with a positive total return. Match the return convention to your objective: a trade ledger can record actual cash receipts, while a return-index series can represent reinvestment. A stock split needs a unit adjustment because the share count changes.</p>
+</div>
+<p><strong>Quick check.</strong> Work out the simple return from 88 back to 80 and the sum of the two log price returns.</p>
+<details><summary>See the answer</summary><p>The simple return is about −9.09%. The log returns cancel exactly.</p></details>
+<p><strong>Independent practice.</strong> A holding falls from 50 to 46, pays a cash distribution of 6, then rises from 46 to 48 in the next interval with no distribution. Find first-interval price and total return. What is the two-interval total return if payouts are reinvested at the end of each interval?</p>
+<details><summary>See the worked solution</summary><p>The first price return is −8%, while total return is +4%. The second gross factor is 48/46. Reinvestment gives 1.04 × 48/46 − 1 ≈ 8.52%. An investor holding one share and leaving the payout in cash ends with 54, an 8% gain.</p></details>
 </article>
 <article class="lesson" id="lesson-1-1-2">
 <h4>Compound a wealth path</h4>
 <p>Multiply gross return factors to get terminal wealth. A negative percentage uses the wealth left after the previous move, which explains why equal-sized gains and losses fail to cancel.</p>
+<p>Write W₁ = W₀(1+r₁) and W₂ = W₁(1+r₂). Substitution gives W₂/W₀ = (1+r₁)(1+r₂). Expanding gives 1+r₁+r₂+r₁r₂. Adding percentage returns drops the interaction term. For equal and opposite moves ±a, that term is −a², which explains the wealth loss.</p>
+<div class="worked-example">
 <p><strong>Worked example.</strong> Starting at £100, a 20% gain followed by a 20% loss gives 100 × 1.20 × 0.80 = £96.</p>
-<p><strong>Try it.</strong> Find the gain needed to restore £96 to £100.</p>
-<details><summary>Check your answer</summary><p>100 / 96 − 1, or about 4.17%.</p></details>
+<p>With contributions or withdrawals, a change in account balance combines performance and external cash flows. To isolate the investment result, record when cash enters and compute returns on intervals between flows. The product rule applies to consistently defined periodic returns.</p>
+</div>
+<p><strong>Quick check.</strong> Find the gain needed to restore £96 to £100.</p>
+<details><summary>See the answer</summary><p>100 / 96 − 1, or about 4.17%.</p></details>
+<p><strong>Independent practice.</strong> A strategy earns 10%, loses 20%, then earns 15%. Compute the endpoint on £200 and the gain required to return to £200.</p>
+<details><summary>See the worked solution</summary><p>The gross factor is 1.10 × 0.80 × 1.15 = 1.012, giving £202.40. The account is already above £200. A fall of 1 − 200/202.40 ≈ 1.19% would bring it back.</p></details>
 </article>
 <article class="lesson" id="lesson-1-1-3">
 <h4>Distinguish average return from growth</h4>
 <p>The arithmetic mean describes the average observed simple return. The geometric rate describes a constant rate producing the observed terminal wealth. Annualising a rate requires a frequency convention and a stated interpretation.</p>
+<p>The arithmetic mean is (r₁ + … + rₙ)/n. The geometric rate g solves (1+g)ⁿ = Wₙ/W₀. With positive wealth factors, compute it by averaging log returns and exponentiating. To annualise observed monthly growth, raise the per-month factor to 12. That operation reports an equivalent rate under repeated compounding, without estimating a future return from two months alone.</p>
+<div class="worked-example">
 <p><strong>Worked example.</strong> For +20% and −20%, the arithmetic mean is zero. The geometric mean is sqrt(0.96) − 1, about −2.02% per period.</p>
-<p><strong>Try it.</strong> Compare constant 1% returns over two months with returns of +11% and −9%. Both average 1%.</p>
-<details><summary>Check your answer</summary><p>The factors are 1.0201 and 1.0101. Equal arithmetic means can produce different wealth.</p></details>
+<p>Annualising volatility has a different justification. The square-root-of-time rule for the standard deviation of summed returns needs zero serial covariance and equal variance across the periods. A backtest with overlapping observations or changing risk can violate those conditions.</p>
+</div>
+<p><strong>Quick check.</strong> Compare constant 1% returns over two months with returns of +11% and −9%. Both average 1%.</p>
+<details><summary>See the answer</summary><p>The factors are 1.0201 and 1.0101. Equal arithmetic means can produce different wealth.</p></details>
+<p><strong>Independent practice.</strong> Two monthly returns are 4% and −1%. Find their arithmetic mean, geometric mean, and equivalent effective annual growth.</p>
+<details><summary>See the worked solution</summary><p>Arithmetic mean is 1.5%. The two-month factor is 1.04 × 0.99 = 1.0296. The geometric monthly rate is sqrt(1.0296) − 1 ≈ 1.47%. The equivalent annual factor is 1.0296⁶, giving about 19.13% annualised growth.</p></details>
 </article></section><section class="chapter" id="chapter-1-2"><h3>1.2 From trades to P&amp;L</h3>
 <article class="lesson" id="lesson-1-2-1">
 <h4>Mark positions to market</h4>
 <p>Equity equals cash plus position times mark price. Mark-to-market P&amp;L records changes even before a position is closed. With a constant position, the contribution from a price move is quantity times price change.</p>
+<p>For cash C, signed position q and mark S, equity is C+qS. If no trade or cash flow happens between two marks, subtracting the two equities cancels cash and gives q(S₁−S₀). Closing the position swaps marked value for cash at the execution price. Any spread or fee then changes equity by the amount paid.</p>
+<div class="worked-example">
 <p><strong>Worked example.</strong> A short position of 3 shares gains £6 when the price falls from £12 to £10, before any financing or trading costs.</p>
-<p><strong>Try it.</strong> Compute the price-move P&amp;L for a long position of 3 under the same marks.</p>
-<details><summary>Check your answer</summary><p>−£6. The long and short change signs.</p></details>
+<p>Choose one mark convention before comparing strategies. Marking a short at the midpoint and then buying at the ask generates a real execution cost even if the midpoint stays fixed. Record the mark and execution price separately to attribute that difference.</p>
+</div>
+<p><strong>Quick check.</strong> Compute the price-move P&amp;L for a long position of 3 under the same marks.</p>
+<details><summary>See the answer</summary><p>−£6. The long and short change signs.</p></details>
+<p><strong>Independent practice.</strong> Start with £200 and sell short four shares at £15 with zero fees. At a later mark of £18, compute cash, equity and P&amp;L. Then close at the £18 mark and pay a £1 fee.</p>
+<details><summary>See the worked solution</summary><p>Cash after shorting is £260, position −4. At the later mark equity is 260−72 = £188, P&amp;L −£12. Closing spends £72 plus £1, leaving £187 cash and zero shares.</p></details>
 </article>
 <article class="lesson" id="lesson-1-2-2">
 <h4>Reconcile cash, fees, and holdings</h4>
 <p>A buy adds quantity and deducts execution value plus fees from cash. Selling uses negative trade quantity. Marking at the execution price immediately after trading leaves equity lower by the fee.</p>
+<p>At a fill of signed quantity Δq and price F, update q to q+Δq and cash to C−ΔqF−fee. Comparing equity immediately before and after the fill at mark S gives Δq(S−F)−fee. When the execution price equals the mark, signed trade notional cancels exactly between cash and inventory.</p>
+<div class="worked-example">
 <p><strong>Worked example.</strong> Start with £100 cash. Buy two shares at £10 with a £1 fee. Cash is £79, shares are 2, and marked equity is £99.</p>
-<p><strong>Try it.</strong> Mark at £12, then sell one share at that price with a £1 fee. Reconcile cash and equity.</p>
-<details><summary>Check your answer</summary><p>Cash £90, one share worth £12, equity £102. Net P&amp;L is £2.</p></details>
+<p>This equation gives a portable ledger test. Start with arbitrary cash and shares, keep the mark fixed, then buy and sell. A sign error, a fee charged twice, or a missing inventory update breaks the expected equity identity, even when final P&amp;L looks plausible.</p>
+</div>
+<p><strong>Quick check.</strong> Mark at £12, then sell one share at that price with a £1 fee. Reconcile cash and equity.</p>
+<details><summary>See the answer</summary><p>Cash £90, one share worth £12, equity £102. Net P&amp;L is £2.</p></details>
+<p><strong>Independent practice.</strong> At a mark of 20, buy three shares at 20.10 with a fee of 0.30. Compute the immediate equity change. Then sell the same shares at 19.90 and pay another 0.30 while the mark stays flat.</p>
+<details><summary>See the worked solution</summary><p>The buy loses 3 × 0.10 + 0.30 = 0.60. The sell incurs the same cost through the signed formula. The complete round trip loses 1.20 despite a flat mark and no ending exposure.</p></details>
 </article>
 <article class="lesson" id="lesson-1-2-3">
 <h4>Measure drawdown</h4>
 <p>At each observation, drawdown is the fractional fall from the running equity peak. Maximum drawdown is the largest of those falls. Set the starting equity and sampling interval explicitly.</p>
+<p>Keep Mₜ = max(W₀,…,Wₜ) and compute Dₜ = 1−Wₜ/Mₜ with a positive peak. The peak is fixed until a new high arrives. Once wealth returns to the old peak, drawdown returns to zero. The worst point and its recovery duration describe different features of a path.</p>
+<div class="worked-example">
 <p><strong>Worked example.</strong> Equity 100, 120, 90, 110 has a 25% maximum drawdown from 120 to 90.</p>
-<p><strong>Try it.</strong> Compare that path with 100, 103, 105, 110. Which risk statistic distinguishes them?</p>
-<details><summary>Check your answer</summary><p>Maximum drawdown is 25% versus 0%, despite identical start and end equity.</p></details>
+<p>Sampling matters because the equity may dip below a daily close during the day. Make the frequency explicit. Also report drawdown after realistic costs and cash accounting. A drawdown percentage near a tiny peak is unstable, so define the domain before applying the statistic.</p>
+</div>
+<p><strong>Quick check.</strong> Compare that path with 100, 103, 105, 110. Which risk statistic distinguishes them?</p>
+<details><summary>See the answer</summary><p>Maximum drawdown is 25% versus 0%, despite identical start and end equity.</p></details>
+<p><strong>Independent practice.</strong> For equity 100, 130, 104, 112, 125, 133, calculate the maximum drawdown, its peak and trough, and when recovery occurs.</p>
+<details><summary>See the worked solution</summary><p>The peak of 130 precedes a trough of 104, giving 20%. The path first recovers at the final observation, when 133 establishes a new peak.</p></details>
 </article></section>
 <section class="lab" aria-labelledby="lab-1">
 <h3 id="lab-1">Lab · Reconcile a three-trade ledger</h3>
@@ -74,48 +110,118 @@
 
 <p>Unzip the <a href="quant-research-labs.zip" download>Python lab pack</a>, open a terminal in the extracted directory, and run:</p>
 <pre><code>python3 run.py 1</code></pre>
+<details class="code-walkthrough">
+<summary>Study a worked investigation in Python</summary>
+<p>Read the comments and predict the output. Run <code>python3 example-01.py</code> from the unpacked lab directory.</p>
+<pre><code>&quot;&quot;&quot;Decompose equity change into market movement and fill costs.
+
+A trade has two effects: the old inventory earns the mark move, then the
+new fill incurs its cost. Measure both before looking at the equation
+printed by the script. Here execution always takes place at the mark.
+&quot;&quot;&quot;
+
+cash, shares, mark = 100, 0, 10
+for new_mark, fill in [(10, 2), (12, -1), (9, 0), (11, -1)]:
+    before = cash + shares * mark
+    market_pnl = shares * (new_mark - mark)
+
+    fee = 1 if fill else 0
+    cash -= fill * new_mark + fee
+    shares += fill
+    after = cash + shares * new_mark
+    assert after - before == market_pnl - fee
+
+    print(f&quot;{before:3} + {market_pnl:2} market - {fee} fees = {after:3}&quot;)
+    mark = new_mark
+
+# Replace the day-three mark with 7. Watch the P&amp;L shift between days
+# while terminal equity stays at 100. Then inspect the drawdown from 102.
+</code></pre>
+</details>
+<ol class="lab-steps">
+<li><strong>Establish a baseline.</strong> Run module 1 and copy its four rows into a spreadsheet or by hand. Starting at £100, reconstruct each trade using quantity × mark and a £1 fee on nonzero trades. Include initial equity as day zero when finding drawdown.</li>
+<li><strong>Run a controlled investigation.</strong> First double fees while keeping all marks fixed. Then restore fees and lower only the untraded mark from 9 to 7. Check which effects change terminal equity and which change only the intermediate path.</li>
+<li><strong>Submit your evidence.</strong> Submit baseline and both perturbation tables, the formula you used for cash and equity, and one automated assertion for the unchanged-mark fee invariant.</li>
+</ol>
+<details><summary>Checks and interpretation</summary><p>The baseline terminal equity is £100. Doubling per-trade fees costs another £3 over three fills, giving £97. Lowering the intermediate mark changes that day&#x27;s equity by £2 because one share remains, but the price is restored by the next observed mark and terminal equity stays £100.</p></details>
 </section></section><section class="module" id="module-2"><h2>2. Probability and simulation</h2><section class="chapter" id="chapter-2-1"><h3>2.1 Model uncertainty</h3>
 <article class="lesson" id="lesson-2-1-1">
 <h4>Define one trial</h4>
 <p>A trial includes all draws required by the question. An outcome is a completed realisation of that trial. Count repeats at the level of the trial rather than at the level of its components.</p>
+<p>Specify the sample space, the variable computed from each outcome, and the event counted. In a portfolio, a trial begins with a joint shock, applies portfolio weights, and produces one event indicator. When estimating a probability, average one indicator per completed trial. The dependence within each trial is a property of its model.</p>
+<div class="worked-example">
 <p><strong>Worked example.</strong> For two independent fair coins, HH, HT, TH and TT are equally likely outcomes of one paired trial.</p>
-<p><strong>Try it.</strong> Define a trial for the probability that total P&amp;L from a two-asset portfolio is negative.</p>
-<details><summary>Check your answer</summary><p>One joint draw of both returns followed by one portfolio P&amp;L calculation.</p></details>
+<p>A single portfolio with two simulated assets does not supply two observations of portfolio loss. Counting per-asset losses answers a different question. Several portfolios evaluated on the same shock share that trial and are useful for a paired comparison.</p>
+</div>
+<p><strong>Quick check.</strong> Define a trial for the probability that total P&amp;L from a two-asset portfolio is negative.</p>
+<details><summary>See the answer</summary><p>One joint draw of both returns followed by one portfolio P&amp;L calculation.</p></details>
+<p><strong>Independent practice.</strong> A portfolio holds two independent fair coin positions paying +1 or −1 each. List outcomes, the total P&amp;L for each, and the indicators for a strictly negative result.</p>
+<details><summary>See the worked solution</summary><p>HH gives +2 and indicator 0. HT and TH give 0 and indicator 0. TT gives −2 and indicator 1. One of four equally likely complete trials produces a loss.</p></details>
 </article>
 <article class="lesson" id="lesson-2-1-2">
 <h4>Condition and take expectations</h4>
 <p>Conditional probability restricts the sample space to a known event. Expected value weights each possible payoff by its probability. Conditional expectation uses the updated probabilities for the restricted sample space.</p>
+<p>Use P(A given B)=P(A and B)/P(B) when P(B)&gt;0. An expectation then multiplies each value by its conditional probability. This is useful for comparing risk by regime. The full expectation is the weighted average of regime-specific expectations, weighted by the regimes&#x27; probabilities.</p>
+<div class="worked-example">
 <p><strong>Worked example.</strong> With two fair coins, the chance of HH given at least one head is 1/3. Conditional on that event, the average number of heads is 4/3.</p>
-<p><strong>Try it.</strong> A position pays £5 on HH and loses £1 otherwise. Calculate its unconditional expectation.</p>
-<details><summary>Check your answer</summary><p>0.25 × 5 − 0.75 × 1 = £0.50.</p></details>
+<p>Conditional risk can look severe in a rare regime while unconditional risk remains modest. Report the conditioning event, its frequency, and the observations used to identify it. If the regime label is known only after the fact, it can be a diagnostic without being a usable real-time input.</p>
+</div>
+<p><strong>Quick check.</strong> A position pays £5 on HH and loses £1 otherwise. Calculate its unconditional expectation.</p>
+<details><summary>See the answer</summary><p>0.25 × 5 − 0.75 × 1 = £0.50.</p></details>
+<p><strong>Independent practice.</strong> In a calm regime present 80% of days, a loss occurs on 10% of days. In stress, loss occurs on 50%. Find unconditional loss probability and the probability of stress conditional on a loss.</p>
+<details><summary>See the worked solution</summary><p>P(loss)=0.8×0.1 + 0.2×0.5=0.18. The stress-and-loss joint probability is 0.10, so P(stress given loss)=0.10/0.18≈55.6%.</p></details>
 </article>
 <article class="lesson" id="lesson-2-1-3">
 <h4>Include dependence in portfolio variance</h4>
 <p>For weights a and b, variance equals a²Var(X) + b²Var(Y) + 2abCov(X,Y). Dependence matters even when the individual return distributions are unchanged.</p>
+<p>Centre each return by subtracting its mean. Squaring the weighted sum of the centred returns produces two square terms and two copies of their cross product. Taking expectations gives the covariance expression. With standard deviations σₓ and σᵧ, covariance equals correlation times σₓσᵧ.</p>
+<div class="worked-example">
 <p><strong>Worked example.</strong> For equal weights and both daily volatilities 2%, portfolio volatility is about 1.41% at correlation zero and 2% at correlation one.</p>
-<p><strong>Try it.</strong> What happens if correlation is −1 with the same equal weights and volatilities?</p>
-<details><summary>Check your answer</summary><p>Portfolio variance is zero because the centred returns cancel exactly.</p></details>
+<p>A stress changes risk even when average return stays constant. A correlation change can raise the probability of a negative portfolio tail independently of how volatile each asset is. The covariance calculation predicts the variance change under those specified inputs.</p>
+</div>
+<p><strong>Quick check.</strong> What happens if correlation is −1 with the same equal weights and volatilities?</p>
+<details><summary>See the answer</summary><p>Portfolio variance is zero because the centred returns cancel exactly.</p></details>
+<p><strong>Independent practice.</strong> Assets A and B have volatility 1% and 3%, correlation 0.5, and weights 75% and 25%. Compute portfolio volatility. Then set correlation to zero.</p>
+<details><summary>See the worked solution</summary><p>Variance is 0.75²×0.01² + 0.25²×0.03² + 2×0.75×0.25×0.5×0.01×0.03 = 0.00016875. Volatility is about 1.30%. At zero correlation variance is 0.0001125 and volatility about 1.06%.</p></details>
 </article></section><section class="chapter" id="chapter-2-2"><h3>2.2 Check a Monte Carlo result</h3>
 <article class="lesson" id="lesson-2-2-1">
 <h4>Solve a small case exactly</h4>
 <p>Enumerate outcomes when the model is small enough. Use the exact result to catch sign, payout, or dependency errors in simulated trials.</p>
+<p>In the lab, draw asset A as a fair coin. With probability c copy A to B, and otherwise draw an independent B. Both marginal coins remain fair. Conditional on copying, loss occurs when A is negative with probability 1/2. Conditional on drawing independently, loss occurs with probability 1/4. Total probability is c/2+(1−c)/4.</p>
+<div class="worked-example">
 <p><strong>Worked example.</strong> If two independent fair coins each add £1 on heads and subtract £1 on tails, a negative sum occurs only on TT, with probability 1/4.</p>
-<p><strong>Try it.</strong> Change the rule so that zero counts as a loss. Predict the new event frequency before simulating.</p>
-<details><summary>Check your answer</summary><p>3/4. TT, HT, and TH qualify.</p></details>
+<p>The copy mechanism creates a transparent test of dependence. The event definition is strictly negative total payoff. Changing it to nonpositive counts tied outcomes and reverses which dependence cases look risky, so state the boundary before estimating.</p>
+</div>
+<p><strong>Quick check.</strong> Change the rule so that zero counts as a loss. Predict the new event frequency before simulating.</p>
+<details><summary>See the answer</summary><p>3/4. TT, HT, and TH qualify.</p></details>
+<p><strong>Independent practice.</strong> Calculate strict loss and nonpositive payoff probabilities for c=0.6.</p>
+<details><summary>See the worked solution</summary><p>Strict loss = 0.6×0.5 + 0.4×0.25 = 0.40. Ties occur only in the independent branch, with probability 0.4×0.5=0.20. Nonpositive probability is 0.60.</p></details>
 </article>
 <article class="lesson" id="lesson-2-2-2">
 <h4>Separate spread from simulation error</h4>
 <p>The sample standard deviation describes the spread of individual draws. Standard error for an independent sample mean decreases as 1 / sqrt(n).</p>
+<p>If independent outcomes have variance σ², the variance of their sum is nσ². Dividing the sum by n to form the mean divides variance by n², giving σ²/n. Estimate σ with the sample standard deviation and divide it by sqrt(n). For a simulated event, the outcome is a 0/1 indicator with variance p(1−p).</p>
+<div class="worked-example">
 <p><strong>Worked example.</strong> If trial outcomes have standard deviation £4, the approximate standard error of the mean is £0.40 at 100 trials.</p>
-<p><strong>Try it.</strong> How many trials reduce that standard error to £0.10?</p>
-<details><summary>Check your answer</summary><p>1,600 trials, sixteen times the original count.</p></details>
+<p>Changing a seed produces a new estimate with different sampling noise. Changing the assumed dependence or payoff produces a new model. Increasing n addresses the first issue. A precise estimate of the wrong model can still support the wrong decision.</p>
+</div>
+<p><strong>Quick check.</strong> How many trials reduce that standard error to £0.10?</p>
+<details><summary>See the answer</summary><p>1,600 trials, sixteen times the original count.</p></details>
+<p><strong>Independent practice.</strong> A simulated loss frequency near 20% uses 400 independent paths. Estimate the standard error and the approximate 95% margin. What count halves that margin?</p>
+<details><summary>See the worked solution</summary><p>The standard error is sqrt(0.2×0.8/400)=0.02. A normal approximation gives a 3.92 percentage point margin. Quadrupling to 1,600 paths halves it.</p></details>
 </article>
 <article class="lesson" id="lesson-2-2-3">
 <h4>Budget for rare losses</h4>
 <p>For n independent trials of an event with probability p, the hit count has mean np and standard deviation sqrt(np(1 − p)). Zero hits can occur even when the event is real.</p>
+<p>A useful budget starts with either a desired absolute error or a desired relative error. For independent indicators the approximate standard error is sqrt(p(1−p)/n). Solving for n shows why a fixed relative error becomes expensive as p falls. For rare events, a normal interval can be misleading at very low hit counts.</p>
+<div class="worked-example">
 <p><strong>Worked example.</strong> If p = 0.001, the chance of zero hits in 1,000 trials is (0.999)^1000, about 36.8%.</p>
-<p><strong>Try it.</strong> Estimate the standard error of a frequency from 10,000 trials when p is 1%.</p>
-<details><summary>Check your answer</summary><p>About 0.001, or 0.10 percentage points. That is roughly 10% of the event probability.</p></details>
+<p>A run with zero events provides information about an upper bound, given a stated sampling model. It cannot prove impossibility. Report the count and n. If another analyst changes the model or weights paths differently, check how their estimate was computed before comparing.</p>
+</div>
+<p><strong>Quick check.</strong> Estimate the standard error of a frequency from 10,000 trials when p is 1%.</p>
+<details><summary>See the answer</summary><p>About 0.001, or 0.10 percentage points. That is roughly 10% of the event probability.</p></details>
+<p><strong>Independent practice.</strong> About how many independent trials are needed for a standard error equal to one tenth of an event probability p=0.002?</p>
+<details><summary>See the worked solution</summary><p>Set sqrt(p(1−p)/n)=0.1p. Then n=(1−p)/(0.01p)=49,900. This is a one-standard-error target, so a 95% margin of the same size would need roughly 3.84 times as many trials under a normal approximation.</p></details>
 </article></section>
 <section class="lab" aria-labelledby="lab-2">
 <h3 id="lab-2">Lab · Estimate a portfolio loss frequency</h3>
@@ -123,48 +229,119 @@
 
 <p>Unzip the <a href="quant-research-labs.zip" download>Python lab pack</a>, open a terminal in the extracted directory, and run:</p>
 <pre><code>python3 run.py 2</code></pre>
+<details class="code-walkthrough">
+<summary>Study a worked investigation in Python</summary>
+<p>Read the comments and predict the output. Run <code>python3 example-02.py</code> from the unpacked lab directory.</p>
+<pre><code>&quot;&quot;&quot;Compute the exact reference before simulating.
+
+With a copy event, the two assets share one fair outcome. Otherwise they
+use two independent outcomes. Follow the branches separately and add the
+loss probabilities. Compare this reference with sampling error.
+&quot;&quot;&quot;
+
+from math import sqrt
+from foundations import coin_losses
+
+copy_probability = 0.6
+loss_if_copied = 1 / 2
+loss_if_independent = 1 / 4
+exact = copy_probability * loss_if_copied + (1 - copy_probability) * loss_if_independent
+
+trials = 2500
+observed, fixture_exact, _ = coin_losses(42, trials, copy_probability)
+standard_error = sqrt(exact * (1 - exact) / trials)
+assert abs(exact - fixture_exact) &lt; 1e-12
+print(f&quot;Observed {observed:.3%}; exact {exact:.3%}; standard error {standard_error:.3%}&quot;)
+print(f&quot;Observed discrepancy is {(observed - exact) / standard_error:+.2f} standard errors.&quot;)
+
+# Try a second seed. The discrepancy should vary. Dividing by the
+# standard error gives both runs a comparable sampling-noise scale.
+</code></pre>
+</details>
+<ol class="lab-steps">
+<li><strong>Establish a baseline.</strong> Write the four independent coin outcomes and the probability of strict portfolio loss. Derive the exact loss probability for copy probability c before inspecting the table. Check that each asset&#x27;s marginal chance of a loss stays one half at both endpoints.</li>
+<li><strong>Run a controlled investigation.</strong> Add c=0.25 and 0.75 to the supplied lab. For 100 and 10,000 trials, repeat across five different seeds. Compare the spread across the five estimates with the single-run reported standard error.</li>
+<li><strong>Submit your evidence.</strong> Submit a table of estimates and exact values, one disagreement explained in standard-error units, and a calculation for a rarer-event trial budget.</li>
+</ol>
+<details><summary>Checks and interpretation</summary><p>The exact rates for the two new settings are 31.25% and 43.75%. Random estimates need not move monotonically toward the exact rate. Increasing from 100 to 10,000 reduces the theoretical standard error by a factor of ten.</p></details>
 </section></section><section class="module" id="module-3"><h2>3. Estimation and false discoveries</h2><section class="chapter" id="chapter-3-1"><h3>3.1 Estimate a relationship</h3>
 <article class="lesson" id="lesson-3-1-1">
 <h4>Fit a least-squares slope</h4>
 <p>With an intercept, the slope is the sum of centred cross-products divided by the sum of squared centred predictors. This minimises squared vertical residuals when the predictor varies.</p>
+<p>Start with a line y=a+bx and squared loss across observations. Setting the derivative with respect to a to zero gives a=mean(y)−b mean(x), so the fitted line passes through the sample centroid. Substitute this expression, differentiate with respect to b, and rearrange to get the centred cross-product sum divided by the centred x sum of squares.</p>
+<div class="worked-example">
 <p><strong>Worked example.</strong> For x = (−1, 0, 1) and y = (0, 1, 3), slope = 3/2 and intercept = 4/3.</p>
-<p><strong>Try it.</strong> Add 10 to every y value and refit. Predict which parameter changes.</p>
-<details><summary>Check your answer</summary><p>The intercept increases by 10. Centred y values and the slope are unchanged.</p></details>
+<p>The slope&#x27;s units are units of y per unit of x. If x is stored in decimal returns and converted to percentage points, the numeric slope changes while matched fitted values stay the same. A constant x makes slope unidentifiable because the denominator is zero.</p>
+</div>
+<p><strong>Quick check.</strong> Add 10 to every y value and refit. Predict which parameter changes.</p>
+<details><summary>See the answer</summary><p>The intercept increases by 10. Centred y values and the slope are unchanged.</p></details>
+<p><strong>Independent practice.</strong> Fit an intercept and slope for x=(0,1,2) and y=(2,4,5). Compute the residual at x=1.</p>
+<details><summary>See the worked solution</summary><p>Mean x is 1 and mean y is 11/3. The centred cross-product is 3 and the denominator is 2, giving slope 1.5. Intercept is 13/6. The fitted value at 1 is 11/3, so the residual is 1/3.</p></details>
 </article>
 <article class="lesson" id="lesson-3-1-2">
 <h4>Interpret coefficient uncertainty</h4>
 <p>A confidence interval comes from a sampling model. Standard independent-error calculations can misstate uncertainty if observations cluster or their errors vary over time.</p>
+<p>A standard error measures how much an estimator would vary across comparable repeated samples. In simple homoskedastic regression it depends on residual noise and on how widely predictor values are spread. Under a suitable large-sample approximation, a two-sided 95% interval is estimate ±1.96 times its standard error. Small independent Gaussian regressions typically use a t quantile instead.</p>
+<div class="worked-example">
 <p><strong>Worked example.</strong> An estimate of 0.30 with standard error 0.10 gives an approximate normal 95% interval of 0.104 to 0.496 under the assumed model.</p>
-<p><strong>Try it.</strong> Double the standard error to reflect a less precise design. Does the approximate interval still exclude zero?</p>
-<details><summary>Check your answer</summary><p>No. It becomes roughly −0.092 to 0.692.</p></details>
+<p>More rows need not mean more independent information. Overlapping return windows, common market shocks, and volatility regimes can correlate errors. If the inference assumes independent residuals, investigate those assumptions before interpreting a narrow interval.</p>
+</div>
+<p><strong>Quick check.</strong> Double the standard error to reflect a less precise design. Does the approximate interval still exclude zero?</p>
+<details><summary>See the answer</summary><p>No. It becomes roughly −0.092 to 0.692.</p></details>
+<p><strong>Independent practice.</strong> Estimate b=0.18 with standard error 0.08. Compare approximate 95% intervals using this error and a dependence-aware standard error of 0.14.</p>
+<details><summary>See the worked solution</summary><p>The first is 0.18±0.1568, or about [0.023,0.337]. The second is 0.18±0.2744, or about [−0.094,0.454]. Both have the same point estimate, but the inference about zero changes.</p></details>
 </article>
 <article class="lesson" id="lesson-3-1-3">
 <h4>Compare statistical and economic effects</h4>
 <p>Translate an estimated effect into the units of the decision. Trading costs, turnover, and scaling affect whether a detectable signal is financially material.</p>
+<p>Define the strategy unit before combining effects with costs. A gross effect in basis points per trade must be compared with costs per trade on compatible turnover. Scale entry and exit costs separately if the inputs are quoted per side. For a fixed-fill comparison, subtract total paid costs from total gross return in the same currency or denominator.</p>
+<div class="worked-example">
 <p><strong>Worked example.</strong> A strategy earns an estimated 4 basis points gross per round trip and costs 6 basis points. Estimated net P&amp;L is −2 basis points per round trip.</p>
-<p><strong>Try it.</strong> What is the largest cost consistent with positive estimated net P&amp;L in this example?</p>
-<details><summary>Check your answer</summary><p>Any cost below 4 basis points. At 4 basis points the estimate breaks even.</p></details>
+<p>An economically useful effect must clear a realistic cost and uncertainty margin. Even a positive after-cost point estimate can be too imprecise to support deployment. A good research note states the minimum useful effect and compares it with an interval or sensitivity range.</p>
+</div>
+<p><strong>Quick check.</strong> What is the largest cost consistent with positive estimated net P&amp;L in this example?</p>
+<details><summary>See the answer</summary><p>Any cost below 4 basis points. At 4 basis points the estimate breaks even.</p></details>
+<p><strong>Independent practice.</strong> A signal earns 12 basis points gross per round trip with a standard error of 3. Costs are 4 basis points per side. Under a fixed-cost assumption, compute the estimated net effect and approximate 95% interval.</p>
+<details><summary>See the worked solution</summary><p>Round-trip cost is 8 basis points, so estimated net is 4. The interval is 4±1.96×3, or about [−1.88,9.88]. The point estimate is positive and the interval includes net losses.</p></details>
 </article></section><section class="chapter" id="chapter-3-2"><h3>3.2 Search and validate</h3>
 <article class="lesson" id="lesson-3-2-1">
 <h4>Count chances to find a false positive</h4>
 <p>If m correctly calibrated null tests are independent, the probability of at least one rejection at level α is 1 − (1 − α)^m.</p>
+<p>Each independent null test avoids rejection with probability 1−α. The probability all m tests avoid rejection is the product of these identical probabilities. Its complement is the family-wise false-positive probability. The expected count of false positives is mα by linearity of expectation, which does not require independence.</p>
+<div class="worked-example">
 <p><strong>Worked example.</strong> For 20 tests at 5%, the probability is about 64.2%. This probability describes the search across tests.</p>
-<p><strong>Try it.</strong> Predict the corresponding probability for 100 tests before running the lab.</p>
-<details><summary>Check your answer</summary><p>About 99.4%.</p></details>
+<p>Probability of any false positive and expected count answer different questions. At 100 tests with 5% per test, the expected count is five, and the probability of at least one exceeds 99%. Neither value tells you which candidate will win.</p>
+</div>
+<p><strong>Quick check.</strong> Predict the corresponding probability for 100 tests before running the lab.</p>
+<details><summary>See the answer</summary><p>About 99.4%.</p></details>
+<p><strong>Independent practice.</strong> You investigate 50 independent null rules at a 1% threshold. Find the expected false-positive count and the chance of at least one.</p>
+<details><summary>See the worked solution</summary><p>The expected count is 50×0.01=0.5. The chance of at least one is 1−0.99⁵⁰≈39.5%.</p></details>
 </article>
 <article class="lesson" id="lesson-3-2-2">
 <h4>Change the dependence between candidates</h4>
 <p>Sharing a common component makes candidate scores statistically dependent. With perfectly identical candidates a collection behaves like a single test. A Bonferroni cutoff of α/m bounds the chance of any false rejection by α using a sum of probabilities, even under dependence.</p>
+<p>The lab mixes a shared normal component G with each candidate&#x27;s own normal component E. A score takes the form sqrt(ρ)G + sqrt(1−ρ)E. Its variance stays one because the two components are independent. Two candidates share only the first component, so their covariance and correlation are ρ. This also explains why identical scores at ρ=1 offer one effective comparison.</p>
+<div class="worked-example">
 <p><strong>Worked example.</strong> For m = 100, a family-wise error target of 5% gives a Bonferroni per-test level of 0.0005.</p>
-<p><strong>Try it.</strong> Compare the unadjusted search at correlation zero and one. Which endpoint can you predict without simulation?</p>
-<details><summary>Check your answer</summary><p>Both. Roughly 99.4% for independent tests and 5% when all scores are identical.</p></details>
+<p>The Bonferroni guarantee follows from P(any event) being at most the sum of individual event probabilities. The bound can be conservative under strong dependence. A resampling method that retains the joint structure is one way to examine a search&#x27;s actual null behaviour when the model permits it.</p>
+</div>
+<p><strong>Quick check.</strong> Compare the unadjusted search at correlation zero and one. Which endpoint can you predict without simulation?</p>
+<details><summary>See the answer</summary><p>Both. Roughly 99.4% for independent tests and 5% when all scores are identical.</p></details>
+<p><strong>Independent practice.</strong> With 200 tests and a 5% family-wise target, calculate the Bonferroni per-test level. At that cutoff what is the family-wise rate if all scores are identical and exactly calibrated?</p>
+<details><summary>See the worked solution</summary><p>The per-test level is 0.05/200=0.00025, or 0.025%. With identical scores there is only one distinct rejection event, so the family-wise rate is 0.025%.</p></details>
 </article>
 <article class="lesson" id="lesson-3-2-3">
 <h4>Freeze the selected rule before validation</h4>
 <p>Use the training sample to select a candidate and its direction. Apply that fixed selection once to independent data. Repeatedly changing the rule after seeing holdout results turns the holdout into development data.</p>
+<p>Draw training outcomes, select a candidate and direction, and lock the selection before drawing holdout outcomes. Under this lab&#x27;s independent null model, the fresh score for any selected candidate is still standard normal. Aligning it with the direction learned in training preserves that distribution by symmetry. A two-sided cutoff of about 1.96 is crossed in either direction 5% of the time, and in the designated direction 2.5% of the time.</p>
+<div class="worked-example">
 <p><strong>Worked example.</strong> A training winner with an absolute score above 1.96 typically has a far less extreme fresh score in a null market. The selected candidate still has a standard normal score under this experiment&#x27;s independent holdout.</p>
-<p><strong>Try it.</strong> Explain why evaluating every candidate on the holdout and picking a new winner changes the expected error rate.</p>
-<details><summary>Check your answer</summary><p>It repeats a multiple-test search. The 5% single-test reference no longer describes the decision.</p></details>
+<p>Real data may share long-lived exposures between periods. A holdout protects against repeated use only if the rule is fixed and the evaluation respects dependence and timing. Keep an untouched final comparison after using earlier time slices to tune design choices.</p>
+</div>
+<p><strong>Quick check.</strong> Explain why evaluating every candidate on the holdout and picking a new winner changes the expected error rate.</p>
+<details><summary>See the answer</summary><p>It repeats a multiple-test search. The 5% single-test reference no longer describes the decision.</p></details>
+<p><strong>Independent practice.</strong> Suppose five researchers each choose one training winner, then each report an independent, correctly calibrated two-sided holdout result. If an editor publishes only when at least one holds out at p&lt;0.05, what is the editor&#x27;s false-positive rate under those assumptions?</p>
+<details><summary>See the worked solution</summary><p>The editorial decision introduces another five-test search. The rate is 1−0.95⁵≈22.6%. Individual researchers can each have valid tests while the selection rule has a higher error rate.</p></details>
 </article></section>
 <section class="lab" aria-labelledby="lab-3">
 <h3 id="lab-3">Lab · Find a signal in a market with no signal</h3>
@@ -183,6 +360,44 @@
 </section>
 <p>Unzip the <a href="quant-research-labs.zip" download>Python lab pack</a>, open a terminal in the extracted directory, and run:</p>
 <pre><code>python3 run.py 3</code></pre>
+<details class="code-walkthrough">
+<summary>Study a worked investigation in Python</summary>
+<p>Read the comments and predict the output. Run <code>python3 example-03.py</code> from the unpacked lab directory.</p>
+<pre><code>&quot;&quot;&quot;Freeze the winner and apply a family-wise threshold.
+
+Use separate generators for training and holdout for this single trial.
+Repeat the entire pair of draws to estimate frequencies. Testing a new
+set of candidates on the second draw would repeat the selection.
+&quot;&quot;&quot;
+
+import math
+import random
+from statistics import NormalDist
+from false_discovery import score_candidates
+
+candidates = 100
+alpha = 0.05
+training = score_candidates(random.Random(42), candidates, 40, 0)
+winner = max(range(candidates), key=lambda i: abs(training[i]))
+direction = math.copysign(1, training[winner])
+adjusted_cutoff = NormalDist().inv_cdf(1 - alpha / (2 * candidates))
+single_test_cutoff = NormalDist().inv_cdf(1 - alpha / 2)
+
+holdout_score = direction * score_candidates(random.Random(57), 1, 40, 0)[0]
+print(f&quot;Winner {winner + 1}: training |z| {abs(training[winner]):.2f}&quot;)
+print(f&quot;Training family-wise cutoff: {adjusted_cutoff:.2f}&quot;)
+print(f&quot;Holdout {holdout_score:+.2f}, two-sided cutoff ±{single_test_cutoff:.2f}&quot;)
+
+# With dependence, adjust only the training generator here. Each selected
+# holdout candidate still has the same marginal null distribution.
+</code></pre>
+</details>
+<ol class="lab-steps">
+<li><strong>Establish a baseline.</strong> Calculate the family-wise rate for 1, 20 and 100 candidates, and state the single frozen holdout expectation. Use the browser demonstration for a first run, then run the Python experiment with the same candidate counts, saving commands and seeds.</li>
+<li><strong>Run a controlled investigation.</strong> Set the correlation to 0, 0.8 and 1 with 100 candidates. Compare at least two independent seed runs at each setting. In a separate exercise, change the per-test cutoff to a Bonferroni cutoff and predict what happens under perfect correlation before running it.</li>
+<li><strong>Submit your evidence.</strong> Submit a table with training and holdout rates, exact values for the independent or identical endpoints, and a memo stating which part of the result depends on the simulation&#x27;s assumptions.</li>
+</ol>
+<details><summary>Checks and interpretation</summary><p>At zero correlation, the training family-wise rate is about 99.4% for 100 candidates. At correlation one it is 5% at the original cutoff. An untouched two-sided test of one frozen candidate rejects with probability 5% here. Bonferroni at full correlation reduces the family-wise rate to the single adjusted cutoff of 0.05%.</p></details>
 </section></section></div>
 </div>
 </main>
