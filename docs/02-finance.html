@@ -24,49 +24,85 @@
   <p>Weeks 4–7. Use compounding, expectation, derivatives, and simulation to value cash flows, measure risk, and test a hedge.</p>
 </header>
 <div class="page-grid">
-<nav class="sidebar" aria-label="Modules in this part"><a href="#module-4">4. Discounting, bonds, and rate risk</a><a href="#module-5">5. Portfolio construction and tail risk</a><a href="#module-6">6. No-arbitrage and option pricing</a><a href="#module-7">7. Hedging and model risk</a></nav>
+<nav class="sidebar" aria-label="Modules in this part"><a class="module-link" href="#module-4">4. Discounting, bonds, and rate risk</a><a class="chapter-link" href="#chapter-4-1">4.1 Value dated cash flows</a><a class="chapter-link" href="#chapter-4-2">4.2 Measure rate sensitivity</a><a class="module-link" href="#module-5">5. Portfolio construction and tail risk</a><a class="chapter-link" href="#chapter-5-1">5.1 Allocate under constraints</a><a class="chapter-link" href="#chapter-5-2">5.2 Test the downside</a><a class="module-link" href="#module-6">6. No-arbitrage and option pricing</a><a class="chapter-link" href="#chapter-6-1">6.1 Price by replication</a><a class="chapter-link" href="#chapter-6-2">6.2 Compare numerical pricers</a><a class="module-link" href="#module-7">7. Hedging and model risk</a><a class="chapter-link" href="#chapter-7-1">7.1 Turn sensitivities into positions</a><a class="chapter-link" href="#chapter-7-2">7.2 Challenge the hedge</a></nav>
 <div class="content"><section class="module" id="module-4"><h2>4. Discounting, bonds, and rate risk</h2><section class="chapter" id="chapter-4-1"><h3>4.1 Value dated cash flows</h3>
 <article class="lesson" id="lesson-4-1-1">
 <h4>Discount a dated cash flow</h4>
 <p>A discount factor is the present value of one unit paid at a future date. With effective annual spot rate r and maturity t in years, the factor is (1 + r)^−t.</p>
+<p>Put every cash flow on a timeline before discounting. At a fixed effective annual rate r, £1 today grows to (1+r)ᵗ at date t. To fund £1 at that date, solve present value × (1+r)ᵗ=1. If the quoted interest uses another convention, convert it to the discount factor for that date first.</p>
+<div class="worked-example">
 <p><strong>Worked example.</strong> £105 due in one year is worth £100 at a 5% annual rate.</p>
-<p><strong>Try it.</strong> At 5%, find the present value of £110.25 due in two years.</p>
-<details><summary>Check your answer</summary><p>£100. The two-year factor divides by 1.05².</p></details>
+<p>A discount factor compares money at different dates in the model. At positive rates, a dated payment is worth less today than the same nominal payment now. In a negative-rate example, the factor can exceed one. The formula assumes 1+r is positive.</p>
+</div>
+<p><strong>Quick check.</strong> At 5%, find the present value of £110.25 due in two years.</p>
+<details><summary>See the answer</summary><p>£100. The two-year factor divides by 1.05².</p></details>
+<p><strong>Independent practice.</strong> Find the present value of £540 due in two years at 4% effective annual interest. Compare it with discounting once at 8%.</p>
+<details><summary>See the worked solution</summary><p>Correct discounting gives 540/1.04²≈£499.26. Discounting once by 1.08 gives £500 because 1.08 omits the compounding cross term.</p></details>
 </article>
 <article class="lesson" id="lesson-4-1-2">
 <h4>Price a coupon bond from spot rates</h4>
 <p>A coupon bond is a set of dated cash flows. Multiply each cash flow by the discount factor corresponding to its date, then add them.</p>
+<p>Separate coupons from principal and combine amounts falling on the same date. If (Cₜ,Dₜ) gives that date&#x27;s payment and discount factor, the bond value is the sum of CₜDₜ. Changing a single spot rate changes only cash flows at that maturity in this simplified spot-curve setup.</p>
+<div class="worked-example">
 <p><strong>Worked example.</strong> For £100 face value, annual coupon £4, and 1- and 2-year spot rates 3% and 5%, price = 4/1.03 + 104/1.05² ≈ £98.21.</p>
-<p><strong>Try it.</strong> Increase only the one-year rate. Which cash flow changes in the valuation?</p>
-<details><summary>Check your answer</summary><p>Only the first £4 coupon. The second-year cash flow still uses the two-year spot rate.</p></details>
+<p>Spot rates, the coupon rate and the bond&#x27;s yield play different roles. The coupon rate fixes cash amounts. Spot rates discount each maturity. Yield compresses the priced cash-flow stream into one rate and can conceal the curve shape.</p>
+</div>
+<p><strong>Quick check.</strong> Increase only the one-year rate. Which cash flow changes in the valuation?</p>
+<details><summary>See the answer</summary><p>Only the first £4 coupon. The second-year cash flow still uses the two-year spot rate.</p></details>
+<p><strong>Independent practice.</strong> A three-year bond has face value 100, annual coupon 5 and annual spot rates 2%, 4% and 6%. Write a pricing equation and identify the value change if only the third-year rate drops to 5%.</p>
+<details><summary>See the worked solution</summary><p>Price = 5/1.02+5/1.04²+105/1.06³. The change is 105/1.05³−105/1.06³≈£2.54. The first two terms are unchanged.</p></details>
 </article>
 <article class="lesson" id="lesson-4-1-3">
 <h4>Solve for yield to maturity</h4>
 <p>Yield is the single rate that makes the discounted cash flows equal the observed price. A bracketed root search works for ordinary positive cash flows because price falls as yield rises.</p>
+<p>For ordinary positive cash flows, the yield-price function is continuous and strictly decreasing for y&gt;−1. Bracket the observed price with a low and high rate. Evaluate the midpoint and discard the half whose rates cannot contain the root. Each iteration halves the width of the remaining bracket.</p>
+<div class="worked-example">
 <p><strong>Worked example.</strong> A one-year £105 final cash flow priced at £100 yields 5%. A two-year coupon bond can require a numerical solution.</p>
-<p><strong>Try it.</strong> If the market price of the same positive cash flows rises, what happens to yield?</p>
-<details><summary>Check your answer</summary><p>It falls. A lower yield gives larger discounted cash flows.</p></details>
+<p>A yield calculated this way is a pricing summary. Achieving that compound rate through maturity would also depend on reinvestment, default, and the trading convention. Be explicit when comparing yield with an investor&#x27;s realised return.</p>
+</div>
+<p><strong>Quick check.</strong> If the market price of the same positive cash flows rises, what happens to yield?</p>
+<details><summary>See the answer</summary><p>It falls. A lower yield gives larger discounted cash flows.</p></details>
+<p><strong>Independent practice.</strong> A two-year zero paying £100 costs £90. An analyst tests yields of 4% and 8%. Show that they bracket the root and find the exact yield.</p>
+<details><summary>See the worked solution</summary><p>At 4% price is about £92.46. At 8% it is about £85.73, so £90 lies between them. Solving 90=100/(1+y)² gives y=sqrt(100/90)−1≈5.41%.</p></details>
 </article></section><section class="chapter" id="chapter-4-2"><h3>4.2 Measure rate sensitivity</h3>
 <article class="lesson" id="lesson-4-2-1">
 <h4>Measure DV01 by repricing</h4>
 <p>State the shift and sign convention. Here DV01 is the price loss after a one-basis-point upward parallel shift. A basis point is 0.0001 in rate units.</p>
+<p>Start with the full-precision base price. Add 0.0001 to each point on the effective annual spot curve, then reprice and subtract the shocked price from the original. With this convention a conventional long positive-cash-flow bond has positive DV01. Report whether the value is per bond, per £100 face, or scaled to a position.</p>
+<div class="worked-example">
 <p><strong>Worked example.</strong> A two-year £100 zero at 5% is worth about £90.70. Increasing the rate to 5.01% reduces value by about £0.0173.</p>
-<p><strong>Try it.</strong> Repeat for a two-year £1,000 zero. Explain the scaling.</p>
-<details><summary>Check your answer</summary><p>DV01 is about £0.173. Cash flows and their sensitivity scale by ten.</p></details>
+<p>For a short bond position, the sign reverses. A portfolio DV01 can be small because exposures offset under this one shock. That does not ensure they offset if one maturity moves and another does not.</p>
+</div>
+<p><strong>Quick check.</strong> Repeat for a two-year £1,000 zero. Explain the scaling.</p>
+<details><summary>See the answer</summary><p>DV01 is about £0.173. Cash flows and their sensitivity scale by ten.</p></details>
+<p><strong>Independent practice.</strong> A long position gains £0.06 per basis point down under a linear approximation. A short position gains £0.04 per basis point up. Estimate net P&amp;L for an upward shift of 12 basis points.</p>
+<details><summary>See the worked solution</summary><p>The long leg loses about £0.72 and the short leg gains £0.48. Net P&amp;L is about −£0.24, ignoring nonlinearity.</p></details>
 </article>
 <article class="lesson" id="lesson-4-2-2">
 <h4>Compare duration and convexity</h4>
 <p>Modified duration is minus the price slope divided by price. Convexity is the second price derivative divided by price. For a small parallel shift h, the fractional price change is approximately −duration × h + 0.5 × convexity × h².</p>
+<p>For one cash flow C(1+y)⁻ᵗ, differentiating gives slope −tC(1+y)⁻ᵗ⁻¹. Differentiating again gives t(t+1)C(1+y)⁻ᵗ⁻². For multiple payments, sum derivatives, divide by the bond price, and change the first derivative&#x27;s sign to quote positive duration. Substituting these into a second-order Taylor approximation yields the stated formula.</p>
+<div class="worked-example">
 <p><strong>Worked example.</strong> A two-year zero at 5% has modified duration 2/1.05 and convexity 6/1.05². A 1 percentage point increase gives a duration-only estimate near −1.90%.</p>
-<p><strong>Try it.</strong> Add the convexity correction. Does it raise or lower the estimated price?</p>
-<details><summary>Check your answer</summary><p>It adds about 0.027 percentage points to the fractional change, so the estimated decline is slightly smaller.</p></details>
+<p>For standard positive fixed cash flows, convexity is positive, so a duration line tends to overstate losses on rate rises and understate gains on rate falls. For larger or nonparallel moves, compare approximations with full repricing.</p>
+</div>
+<p><strong>Quick check.</strong> Add the convexity correction. Does it raise or lower the estimated price?</p>
+<details><summary>See the answer</summary><p>It adds about 0.027 percentage points to the fractional change, so the estimated decline is slightly smaller.</p></details>
+<p><strong>Independent practice.</strong> A bond sells for 98, with modified duration 4.5 and convexity 24. Estimate the price after a 200 basis point increase using duration alone and then both terms.</p>
+<details><summary>See the worked solution</summary><p>Duration alone predicts 98×(1−4.5×0.02)=89.18. The correction is 98×0.5×24×0.02²=0.4704. Including it yields about £89.65.</p></details>
 </article>
 <article class="lesson" id="lesson-4-2-3">
 <h4>Stress the shape of a yield curve</h4>
 <p>A parallel shift moves all rates together. A steepening or flattening changes rates by different amounts across maturities. One aggregate DV01 can hide a concentration in particular cash-flow dates.</p>
+<p>Calculate sensitivity to a rate bucket by changing that rate with other curve points held fixed. Summing small bucket shocks approximates a parallel shock to first order. A twist can then be approximated by summing each signed sensitivity times its own shift, with full repricing as a check.</p>
+<div class="worked-example">
 <p><strong>Worked example.</strong> A £100 one-year zero and a £100 five-year zero respond differently when only the five-year spot rate rises.</p>
-<p><strong>Try it.</strong> Construct a scenario where the front end rises but the long end falls. Predict the two individual price responses.</p>
-<details><summary>Check your answer</summary><p>The one-year zero falls and the five-year zero rises. Portfolio impact depends on their sizes and sensitivities.</p></details>
+<p>A book with matched aggregate DV01 can still have large opposite exposures at the front and the long end. Show signed bucket sensitivities to reveal this and define how the shape was moved before comparing scenarios.</p>
+</div>
+<p><strong>Quick check.</strong> Construct a scenario where the front end rises but the long end falls. Predict the two individual price responses.</p>
+<details><summary>See the answer</summary><p>The one-year zero falls and the five-year zero rises. Portfolio impact depends on their sizes and sensitivities.</p></details>
+<p><strong>Independent practice.</strong> Your signed price changes per upward basis point are −£0.02 at year one and −£0.08 at year five. Approximate price change for a 10 bp rise at year one and 5 bp fall at year five.</p>
+<details><summary>See the worked solution</summary><p>First-year contribution is −£0.20. Fifth-year contribution is +£0.40. Net change is approximately +£0.20. A parallel sensitivity alone would miss the opposite moves.</p></details>
 </article></section>
 <section class="lab" aria-labelledby="lab-4">
 <h3 id="lab-4">Lab · Reprice a bond under three shocks</h3>
@@ -74,48 +110,123 @@
 
 <p>Unzip the <a href="quant-research-labs.zip" download>Python lab pack</a>, open a terminal in the extracted directory, and run:</p>
 <pre><code>python3 run.py 4</code></pre>
+<details class="code-walkthrough">
+<summary>Study a worked investigation in Python</summary>
+<p>Read the comments and predict the output. Run <code>python3 example-04.py</code> from the unpacked lab directory.</p>
+<pre><code>&quot;&quot;&quot;Attribute a small curve move to the cash-flow dates.
+
+For each rate bucket, move just that rate and record the signed price
+difference for a one-basis-point increase. Multiply the price differences
+by the bucket shocks to get a first-order estimate. Check against the
+full repricing on the shocked curve.
+&quot;&quot;&quot;
+
+from finance import bond_price
+
+cashflows = [(1, 4), (2, 4), (3, 104)]
+rates = [0.03, 0.04, 0.05]
+base = bond_price(cashflows, rates)
+basis_point = 0.0001
+sensitivities = []
+for bucket in range(len(rates)):
+    bumped = rates.copy()
+    bumped[bucket] += basis_point
+    sensitivities.append(bond_price(cashflows, bumped) - base)
+
+shocks_bp = [10, 0, -5]
+approximation = sum(sensitivity * shock for sensitivity, shock in zip(sensitivities, shocks_bp))
+shocked = [rate + shock * basis_point for rate, shock in zip(rates, shocks_bp)]
+exact = bond_price(cashflows, shocked) - base
+print(f&quot;Signed change per bp by bucket: {[round(value, 5) for value in sensitivities]}&quot;)
+print(f&quot;Twist: approximate {approximation:+.4f}, exact {exact:+.4f}&quot;)
+
+# Multiply every shock by ten and explain why the gap grows.
+</code></pre>
+</details>
+<ol class="lab-steps">
+<li><strong>Establish a baseline.</strong> Reconstruct the starter&#x27;s three cash flows and the base price on paper. Find the flat yield by hand for a zero coupon first, then run the supplied bisection on the coupon bond. Check that discounting all coupon cash flows at the fitted yield reproduces the spot-curve price.</li>
+<li><strong>Run a controlled investigation.</strong> Log exact prices for the parallel, front-end and twist scenarios. Add 5, 25 and 100 basis point parallel moves. Compare price changes predicted by DV01 with full repricing, and compute a duration-plus-convexity approximation for the larger moves.</li>
+<li><strong>Submit your evidence.</strong> Submit a cash-flow schedule, yield-repricing check and a table of exact and approximate values. Explain which curve bucket dominates a twist and how error changes with shock size.</li>
+</ol>
+<details><summary>Checks and interpretation</summary><p>In the supplied example the twist increases the bond price because the long cash flow is large. DV01 is a local measure. Signed change divided by basis points should approach the negative DV01 as a parallel shock shrinks.</p></details>
 </section></section><section class="module" id="module-5"><h2>5. Portfolio construction and tail risk</h2><section class="chapter" id="chapter-5-1"><h3>5.1 Allocate under constraints</h3>
 <article class="lesson" id="lesson-5-1-1">
 <h4>Calculate portfolio variance with a matrix</h4>
 <p>Portfolio variance is wᵀΣw. Each asset contributes a squared-weight variance term and each pair contributes two weighted covariance terms. Align covariance rows and columns with weight order.</p>
+<p>Write portfolio return as a weighted sum. The covariance between two weighted sums is the sum over every pair of weights times the pair&#x27;s covariance. Setting the two sums equal gives portfolio variance. A valid covariance matrix is symmetric and gives nonnegative portfolio variance for any weight vector.</p>
+<div class="worked-example">
 <p><strong>Worked example.</strong> For equal weights, variances 4 and 9, and covariance 1 in compatible units, variance is (4 + 9 + 2)/4 = 3.75.</p>
-<p><strong>Try it.</strong> Recalculate if covariance is −1.</p>
-<details><summary>Check your answer</summary><p>Variance is (4 + 9 − 2)/4 = 2.75.</p></details>
+<p>Changing return units by a factor of 100 changes covariances by 10,000. Take the square root only after adding the terms, then report volatility in the return units you want. Mixing asset order can create an apparently reasonable but wrong number.</p>
+</div>
+<p><strong>Quick check.</strong> Recalculate if covariance is −1.</p>
+<details><summary>See the answer</summary><p>Variance is (4 + 9 − 2)/4 = 2.75.</p></details>
+<p><strong>Independent practice.</strong> Two assets have variances 0.0004 and 0.0009 with covariance 0.00012. For weights 0.6 and 0.4, calculate variance and daily volatility.</p>
+<details><summary>See the worked solution</summary><p>Variance is 0.36×0.0004+0.16×0.0009+0.48×0.00012=0.0003456. Daily volatility is sqrt(0.0003456)≈1.86%.</p></details>
 </article>
 <article class="lesson" id="lesson-5-1-2">
 <h4>Find a two-asset minimum-variance weight</h4>
 <p>Write the second weight as 1 − w, differentiate the variance, and set the derivative to zero. The unconstrained weight in asset A is (varB − covAB)/(varA + varB − 2covAB) when the denominator is positive.</p>
+<p>Expand V(w)=w²A+(1−w)²B+2w(1−w)C. Group the w² coefficient as A+B−2C and the linear coefficient as 2(C−B). The quadratic coefficient equals the variance of the return difference. When it is positive, setting the derivative to zero gives the unique unconstrained minimum. Clamp this weight to an allowed interval when investing only in two assets.</p>
+<div class="worked-example">
 <p><strong>Worked example.</strong> With variances 4 and 9 and covariance 1, the weight in A is 8/11. Its variance is 35/11, about 3.18.</p>
-<p><strong>Try it.</strong> If the portfolio may hold only 40% to 60% in A, find the constrained optimum.</p>
-<details><summary>Check your answer</summary><p>60% in A. The convex objective decreases up to the unconstrained optimum, which lies above the allowed range.</p></details>
+<p>With perfectly identical centred returns, return differences have zero variance and reallocating does not affect risk. When estimated difference variance is nearly zero, sensitivity to estimation error can make the unconstrained solution unreliable.</p>
+</div>
+<p><strong>Quick check.</strong> If the portfolio may hold only 40% to 60% in A, find the constrained optimum.</p>
+<details><summary>See the answer</summary><p>60% in A. The convex objective decreases up to the unconstrained optimum, which lies above the allowed range.</p></details>
+<p><strong>Independent practice.</strong> Use A=1, B=4, C=1.5. Find the unconstrained weight of the first asset and the long-only minimum.</p>
+<details><summary>See the worked solution</summary><p>A+B−2C=2. The formula gives (4−1.5)/2=1.25, with a short weight in the second asset. Long-only clamps the first weight to 1.</p></details>
 </article>
 <article class="lesson" id="lesson-5-1-3">
 <h4>Compare a constrained allocation with equal weight</h4>
 <p>A solver needs an objective, feasible weights, and consistent units. A small weight grid gives a transparent benchmark for three assets. A fitted allocation should be judged using fresh returns.</p>
+<p>For the three-asset grid, choose two weights in increments of 0.05 and compute the third as the residual to one. Discard infeasible candidates before computing variance. Report that the output minimises over the grid and can differ from the continuous optimum. Check whether risk changes materially on a finer grid.</p>
+<div class="worked-example">
 <p><strong>Worked example.</strong> With independent assets of identical variance, spreading weights equally minimises the sum of squared weights when all three weights are feasible.</p>
-<p><strong>Try it.</strong> Add a 25% upper bound to each of three weights while requiring the weights to sum to one. What happens?</p>
-<details><summary>Check your answer</summary><p>The problem is infeasible. Three weights capped at 25% can sum to at most 75%.</p></details>
+<p>For equal independent asset variances, a smooth optimum on the simplex is equal weight. If the grid lacks exactly one third, symmetric near-equal solutions can tie. Treat tie-breaking and rounding explicitly so readers can reproduce the selection.</p>
+</div>
+<p><strong>Quick check.</strong> Add a 25% upper bound to each of three weights while requiring the weights to sum to one. What happens?</p>
+<details><summary>See the answer</summary><p>The problem is infeasible. Three weights capped at 25% can sum to at most 75%.</p></details>
+<p><strong>Independent practice.</strong> On a grid using increments of 0.10, name a closest-to-equal feasible three-asset portfolio with a 60% cap. Compare its variance with exact equal weight when each asset has independent unit variance.</p>
+<details><summary>See the worked solution</summary><p>A permutation of (0.4,0.3,0.3) has variance 0.16+0.09+0.09=0.34. Continuous equal weight has variance 1/3, about 0.333. The grid result is slightly higher.</p></details>
 </article></section><section class="chapter" id="chapter-5-2"><h3>5.2 Test the downside</h3>
 <article class="lesson" id="lesson-5-2-1">
 <h4>Watch weights react to covariance error</h4>
 <p>Optimising on an estimated covariance matrix can turn modest input changes into large shifts in weights. Evaluate realised risk and turnover across alternative estimation windows or perturbed matrices.</p>
+<p>Fit weights on a stated history and carry them forward without refitting during the held-out comparison. Repeat with another training window, then calculate one-way turnover as half the sum of absolute weight changes. This counts a transfer from one funded position to another once.</p>
+<div class="worked-example">
 <p><strong>Worked example.</strong> Two allocations changing from (0.7, 0.3) to (0.4, 0.6) move 0.3 of the portfolio under the half-sum-of-absolute-changes convention.</p>
-<p><strong>Try it.</strong> An allocation changes from (0.4, 0.3, 0.3) to (0.2, 0.4, 0.4). Calculate turnover.</p>
-<details><summary>Check your answer</summary><p>(0.2 + 0.1 + 0.1)/2 = 0.20.</p></details>
+<p>A tighter cap can stabilise weights while moving risk elsewhere. Separately report the objective estimated in training, realised risk on fresh observations, and turnover. Judging the fitted portfolio from its training minimum alone rewards noise.</p>
+</div>
+<p><strong>Quick check.</strong> An allocation changes from (0.4, 0.3, 0.3) to (0.2, 0.4, 0.4). Calculate turnover.</p>
+<details><summary>See the answer</summary><p>(0.2 + 0.1 + 0.1)/2 = 0.20.</p></details>
+<p><strong>Independent practice.</strong> Weights change from (0.6,0.25,0.15) to (0.45,0.2,0.35). Find the one-way turnover and the proportional fee if trading costs 10 basis points on both amounts bought and sold.</p>
+<details><summary>See the worked solution</summary><p>One-way turnover is (0.15+0.05+0.20)/2=0.20. Total bought and sold notional is 0.40, so transaction cost is 0.40×10=4 basis points of portfolio value.</p></details>
 </article>
 <article class="lesson" id="lesson-5-2-2">
 <h4>Estimate value at risk and expected shortfall</h4>
 <p>Set loss to positive for adverse outcomes. Specify the quantile rule for value at risk. For empirical expected shortfall, average the worst target fraction, using a fractional boundary observation if necessary.</p>
+<p>Sort losses from smallest to largest. Nearest-rank VaR at confidence c is observation ceil(nc), using one-based indexing. For empirical expected shortfall, take the mean loss over the largest n(1−c) observations, weighting the boundary fractionally when needed. State the sign of a loss and whether costs are included.</p>
+<div class="worked-example">
 <p><strong>Worked example.</strong> For losses 0, 1, 2, 3, 9, use the nearest-rank 80% quantile: VaR = 3. The worst 20% contains one loss, giving ES = 9.</p>
-<p><strong>Try it.</strong> Compute the 60% VaR and ES under the same conventions.</p>
-<details><summary>Check your answer</summary><p>VaR = 2. The worst 40% contains 3 and 9, giving ES = 6.</p></details>
+<p>VaR describes a threshold. Expected shortfall responds to losses beyond that threshold. With a small test set, very few observations may drive either estimate. Report the effective tail sample size and inspect how estimates change with scenario and window.</p>
+</div>
+<p><strong>Quick check.</strong> Compute the 60% VaR and ES under the same conventions.</p>
+<details><summary>See the answer</summary><p>VaR = 2. The worst 40% contains 3 and 9, giving ES = 6.</p></details>
+<p><strong>Independent practice.</strong> For losses (−2,0,1,4,10) find nearest-rank VaR and fractional-tail expected shortfall at 70%.</p>
+<details><summary>See the worked solution</summary><p>The rank ceil(5×0.7)=4 gives VaR 4. The tail count is 1.5 observations. ES=(10+0.5×4)/1.5=8.</p></details>
 </article>
 <article class="lesson" id="lesson-5-2-3">
 <h4>Stress volatility, correlation, and trading costs together</h4>
 <p>A stress is a stated joint scenario. Combine shocks whose effects can reinforce each other. Compare the stressed loss against a limit and record which relationships drove the change.</p>
+<p>Represent the normal and stress scenario separately. The supplied simulator uses common and asset-specific shocks. Raising the common loading increases the correlation, and scaling individual volatilities increases variance and cross-covariance together. Add liquidation costs in the same units before comparing tail losses.</p>
+<div class="worked-example">
 <p><strong>Worked example.</strong> Two equally weighted assets each with 2% volatility give about 1.41% portfolio volatility at zero correlation. If both volatilities double and correlation becomes one, portfolio volatility reaches 4% before trading costs.</p>
-<p><strong>Try it.</strong> Would adding two one-at-a-time stresses necessarily reproduce the joint volatility result?</p>
-<details><summary>Check your answer</summary><p>No. Covariance depends on the product of the volatilities and correlation, so the combined effect includes interactions.</p></details>
+<p>A joint stress is a conditional scenario. Its result describes outcomes under chosen assumptions without giving the probability those assumptions occur. Justify why the shocks make sense together, and recalculate if a key assumption is doubtful.</p>
+</div>
+<p><strong>Quick check.</strong> Would adding two one-at-a-time stresses necessarily reproduce the joint volatility result?</p>
+<details><summary>See the answer</summary><p>No. Covariance depends on the product of the volatilities and correlation, so the combined effect includes interactions.</p></details>
+<p><strong>Independent practice.</strong> A portfolio loses 3% from market moves in a stressed draw and pays liquidation costs of 0.4% of the starting portfolio. A limit is 3.25%. Compute total loss and breach margin.</p>
+<details><summary>See the worked solution</summary><p>Total loss is 3.4% under the additive convention. It exceeds the limit by 0.15 percentage points.</p></details>
 </article></section>
 <section class="lab" aria-labelledby="lab-5">
 <h3 id="lab-5">Lab · Stress an allocation against equal weight</h3>
@@ -123,48 +234,119 @@
 
 <p>Unzip the <a href="quant-research-labs.zip" download>Python lab pack</a>, open a terminal in the extracted directory, and run:</p>
 <pre><code>python3 run.py 5</code></pre>
+<details class="code-walkthrough">
+<summary>Study a worked investigation in Python</summary>
+<p>Read the comments and predict the output. Run <code>python3 example-05.py</code> from the unpacked lab directory.</p>
+<pre><code>&quot;&quot;&quot;Compare old and new allocations on the same fresh returns.
+
+Estimate weights on two fitting windows. Keep both allocations fixed
+through the evaluation period. Use the same observations to assess their
+realised volatility and compare with equal weight.
+&quot;&quot;&quot;
+
+from statistics import stdev
+from finance import fit_allocation, portfolio_paths
+
+training = portfolio_paths(12, 120)
+weights_a = fit_allocation(training)
+weights_b = fit_allocation(training[-30:])
+evaluation = portfolio_paths(89, 500)
+turnover = sum(abs(a - b) for a, b in zip(weights_a, weights_b)) / 2
+print(f&quot;One-way turnover between fits: {turnover:.1%}&quot;)
+
+for name, weights in [(&quot;120-day&quot;, weights_a), (&quot;30-day&quot;, weights_b),
+                      (&quot;equal&quot;, (1 / 3,) * 3)]:
+    returns = [sum(weight * move for weight, move in zip(weights, row)) for row in evaluation]
+    print(f&quot;{name}: {weights}, realised daily volatility {stdev(returns):.2%}&quot;)
+
+# Fit on the evaluation sample as a deliberate mistake, then compare.
+# Why would the resulting risk measure favour a fit that used those rows?
+</code></pre>
+</details>
+<ol class="lab-steps">
+<li><strong>Establish a baseline.</strong> Calculate two-asset variance by hand and compare it with the function for the same covariance matrix. Run module 5 and check all fitted weights sum to one and respect the 60% cap.</li>
+<li><strong>Run a controlled investigation.</strong> Change the shorter fitting window and rerun both normal and stress evaluations on the same fresh draws. Split stress into a volatility change, a correlation change and a liquidation cost change. Compare those separate effects with the original joint stress.</li>
+<li><strong>Submit your evidence.</strong> Submit fitted weights and turnover, a table of realised risk against equal weight, and a discussion of which input caused the largest change. Report the number of observations supporting the 5% tail estimate.</li>
+</ol>
+<details><summary>Checks and interpretation</summary><p>With 500 fresh observations, a 5% tail uses the worst 25. Adding a portfolio-constant liquidation cost shifts each corresponding loss upward by that cost and does not change dispersion. Changed correlations and variances do change dispersion.</p></details>
 </section></section><section class="module" id="module-6"><h2>6. No-arbitrage and option pricing</h2><section class="chapter" id="chapter-6-1"><h3>6.1 Price by replication</h3>
 <article class="lesson" id="lesson-6-1-1">
 <h4>Draw payoffs and check put–call parity</h4>
 <p>At maturity, a European call pays max(S − K, 0) and a put pays max(K − S, 0). Their difference is S − K. With no dividends, today the difference is spot minus discounted strike.</p>
+<p>At any settlement spot, long call and short put net S−K. A share plus a borrowing obligation of K at maturity has the same terminal value. In a frictionless no-dividend setting, those matched cash flows imply C−P=S−PV(K), where PV(K) discounts only the strike payment.</p>
+<div class="worked-example">
 <p><strong>Worked example.</strong> At expiry, spot 112 and strike 100 give call 12 and put 0. At spot 93 they give call 0 and put 7.</p>
-<p><strong>Try it.</strong> At time zero, spot and strike are both 100 and the strike discounts to 96. If the put costs 6, find the call price from parity.</p>
-<details><summary>Check your answer</summary><p>10. The difference must equal 100 − 96 = 4.</p></details>
+<p>Parity gives a test across separately implemented pricers. Make expiry, strike, dividend assumption and discount rate identical. Real spreads and financing constraints affect the ability to exploit small observed mismatches.</p>
+</div>
+<p><strong>Quick check.</strong> At time zero, spot and strike are both 100 and the strike discounts to 96. If the put costs 6, find the call price from parity.</p>
+<details><summary>See the answer</summary><p>10. The difference must equal 100 − 96 = 4.</p></details>
+<p><strong>Independent practice.</strong> Spot is 96, strike is 100, discounted strike is 97, and the call price is 5. Find the put price. What inconsistency would a price of 4 create?</p>
+<details><summary>See the worked solution</summary><p>Parity requires C−P=−1 so P=6. A quoted put of 4 would give C−P=+1, differing by 2 under the assumed frictionless inputs.</p></details>
 </article>
 <article class="lesson" id="lesson-6-1-2">
 <h4>Replicate a one-period option</h4>
 <p>Choose a share quantity and cash position so the combined payoff matches the option in both states. If assumptions permit frictionless replication, equal terminal payoffs give equal prices.</p>
+<p>Let terminal share values be Sᵤ and Sᵈ with option payoffs Vᵤ and Vᵈ. Solve ΔSᵤ+B R=Vᵤ and ΔSᵈ+B R=Vᵈ for share quantity Δ and initial cash B at growth factor R. Subtracting gives Δ=(Vᵤ−Vᵈ)/(Sᵤ−Sᵈ). The initial cost is ΔS₀+B.</p>
+<div class="worked-example">
 <p><strong>Worked example.</strong> Spot 100 can move to 120 or 80. A strike-100 call pays 20 or 0. Hold 0.5 shares and borrow 40 at zero interest. Today the position costs 10.</p>
-<p><strong>Try it.</strong> Verify the hedge in the down state and explain what happens if the call costs 13.</p>
-<details><summary>Check your answer</summary><p>Down payoff is 0. In the frictionless model, short the overpriced call and buy its matching payoff for 10, leaving 3 at inception.</p></details>
+<p>A replicating cash balance can be negative and grow as borrowing. Check both terminal states independently. A position matching just the expected payoff need not match either state and therefore does not establish a replicating price.</p>
+</div>
+<p><strong>Quick check.</strong> Verify the hedge in the down state and explain what happens if the call costs 13.</p>
+<details><summary>See the answer</summary><p>Down payoff is 0. In the frictionless model, short the overpriced call and buy its matching payoff for 10, leaving 3 at inception.</p></details>
+<p><strong>Independent practice.</strong> Spot 100 moves to 110 or 90. A strike-105 call pays 5 or 0 and the risk-free gross factor is 1.02. Find shares, initial cash and option price.</p>
+<details><summary>See the worked solution</summary><p>Δ=5/20=0.25. Down-state cash at expiry is −0.25×90=−22.5 so B=−22.5/1.02≈−22.06. Initial cost is 25−22.06≈£2.94.</p></details>
 </article>
 <article class="lesson" id="lesson-6-1-3">
 <h4>Derive the risk-neutral probability</h4>
 <p>Choose q such that the expected next-period spot under q grows at the risk-free factor R. With up and down factors u and d, q = (R − d)/(u − d). The no-arbitrage range is d &lt; R &lt; u.</p>
+<p>Set qSu+(1−q)Sd=RS and divide through by S. Rearranging yields q=(R−d)/(u−d). Use the same weights on the cash flow and discount by R. Substituting the replicating cash flows into the expectation recovers ΔS+B, since the share and bank account each have growth R in that weighted calculation.</p>
+<div class="worked-example">
 <p><strong>Worked example.</strong> For u = 1.2, d = 0.8, R = 1, q = 0.5. The strike-100 call from the previous lesson is worth 0.5 × 20 = 10.</p>
-<p><strong>Try it.</strong> If the real-world up frequency is 0.6, does this change the replicating price in this model?</p>
-<details><summary>Check your answer</summary><p>No. Replication fixes the price under the stated assumptions. The 0.6 frequency changes estimates of real-world outcomes.</p></details>
+<p>The risk-neutral probability is a pricing weight under the stated model. A real-world estimate of the up probability can change projected trading returns and risk. It does not enter this replication argument.</p>
+</div>
+<p><strong>Quick check.</strong> If the real-world up frequency is 0.6, does this change the replicating price in this model?</p>
+<details><summary>See the answer</summary><p>No. Replication fixes the price under the stated assumptions. The 0.6 frequency changes estimates of real-world outcomes.</p></details>
+<p><strong>Independent practice.</strong> Take u=1.10, d=0.90 and R=1.02. Find q and use it to price an option paying 5 up and zero down.</p>
+<details><summary>See the worked solution</summary><p>q=(1.02−0.90)/(1.10−0.90)=0.60. The price is (0.60×5)/1.02≈£2.94, matching the replication example.</p></details>
 </article></section><section class="chapter" id="chapter-6-2"><h3>6.2 Compare numerical pricers</h3>
 <article class="lesson" id="lesson-6-2-1">
 <h4>Price by backward induction</h4>
 <p>Build terminal payoffs on a recombining tree. At each earlier node, take the risk-neutral weighted average of its children and discount one time step.</p>
+<p>For n steps of length Δt, the supplied tree uses u=exp(σ√Δt), d=1/u and R=exp(rΔt). At terminal node j, the spot is S₀uʲdⁿ⁻ʲ. Start from terminal payoffs. Move backward one array at a time, replacing pairs of adjacent values with their discounted weighted average.</p>
+<div class="worked-example">
 <p><strong>Worked example.</strong> At zero rates with q = 0.5, children worth 4 and 10 give a parent value of 7.</p>
-<p><strong>Try it.</strong> If the one-step risk-free factor is 1.02 and q is 0.6 on the value 10, calculate the parent.</p>
-<details><summary>Check your answer</summary><p>(0.4 × 4 + 0.6 × 10)/1.02 ≈ 7.45.</p></details>
+<p>The order of children matters. If terminal index increases with up moves, the larger index is the up child. Calling the children low and high refers to spot, not option payoff. A put can be more valuable at the lower spot.</p>
+</div>
+<p><strong>Quick check.</strong> If the one-step risk-free factor is 1.02 and q is 0.6 on the value 10, calculate the parent.</p>
+<details><summary>See the answer</summary><p>(0.4 × 4 + 0.6 × 10)/1.02 ≈ 7.45.</p></details>
+<p><strong>Independent practice.</strong> At zero interest with q=0.5, a two-step tree gives terminal call payoffs 0, 0 and 21 ordered by spot. Find both one-step values and the initial price.</p>
+<details><summary>See the worked solution</summary><p>The down node has children 0,0 so its value is zero. The up node has children 0,21 so its value is 10.5. The initial price is 5.25.</p></details>
 </article>
 <article class="lesson" id="lesson-6-2-2">
 <h4>Simulate discounted payoffs</h4>
 <p>Under the Black–Scholes model without dividends, terminal spot is S₀ exp((r − σ²/2)T + σ sqrt(T)Z), with Z standard normal. Average discounted payoffs from independent draws and estimate standard error.</p>
+<p>Under the lognormal model, log spot change is normal with mean (r−σ²/2)T and variance σ²T. The −σ²/2 term ensures expected spot grows at r after exponentiation. Draw an independent standard normal per path, convert to spot, calculate the payoff, and discount it before taking the sample mean.</p>
+<div class="worked-example">
 <p><strong>Worked example.</strong> Discounted payoffs 0, 4, 8 and 12 average 6. Their sample standard deviation is about 5.16 and standard error about 2.58.</p>
-<p><strong>Try it.</strong> If you use four times as many independent paths, what happens to the expected standard error?</p>
-<details><summary>Check your answer</summary><p>It halves, assuming the same payoff distribution.</p></details>
+<p>Keeping the payoff vector permits uncertainty estimates and diagnostics. A deep out-of-the-money payoff can be zero on most paths, giving a noisy estimate even when the spot model is easy to sample. Compare it with a tractable reference.</p>
+</div>
+<p><strong>Quick check.</strong> If you use four times as many independent paths, what happens to the expected standard error?</p>
+<details><summary>See the answer</summary><p>It halves, assuming the same payoff distribution.</p></details>
+<p><strong>Independent practice.</strong> With zero rate, five call payoffs are 0, 0, 0, 5 and 10. Calculate the estimate and sample standard error.</p>
+<details><summary>See the worked solution</summary><p>Mean is 3. Squared deviations sum to 80, giving sample variance 80/4=20. Standard error is sqrt(20)/sqrt(5)=2.</p></details>
 </article>
 <article class="lesson" id="lesson-6-2-3">
 <h4>Separate discretisation error from sampling error</h4>
 <p>Increasing tree steps changes the approximation to the continuous model. Increasing Monte Carlo draws changes sampling error. Compare each method with a reference under identical inputs and avoid assuming monotonic convergence.</p>
+<p>A tree parameter such as number of steps changes the numerical approximation, so refine a deterministic sequence of grids. In Monte Carlo, hold the model fixed, report the standard error and run selected budgets or seeds. An analytical benchmark lets you separately inspect approximation error, sampling variability, and persistent disagreement.</p>
+<div class="worked-example">
 <p><strong>Worked example.</strong> Tree prices might alternate around a reference as strike alignment changes. Independent Monte Carlo runs can land on either side of the reference.</p>
-<p><strong>Try it.</strong> An estimate is 0.4 above the reference with standard error 0.5. Does one run establish implementation bias?</p>
-<details><summary>Check your answer</summary><p>No. The discrepancy is smaller than one estimated standard error. Repeat and check a known case.</p></details>
+<p>Check a simple contract and parity first. The tree can show alternating errors near the strike because alignment moves as the grid changes. A collection of Monte Carlo runs that misses on the same side by several standard errors warrants an implementation review.</p>
+</div>
+<p><strong>Quick check.</strong> An estimate is 0.4 above the reference with standard error 0.5. Does one run establish implementation bias?</p>
+<details><summary>See the answer</summary><p>No. The discrepancy is smaller than one estimated standard error. Repeat and check a known case.</p></details>
+<p><strong>Independent practice.</strong> Three Monte Carlo estimates at independent seeds are 7.1, 7.4 and 7.2, each with estimated standard error 0.2. A reference says 6.8. Quantify the mean discrepancy in approximate standard-error units.</p>
+<details><summary>See the worked solution</summary><p>The average is about 7.233, a difference of 0.433. Independent estimates give standard error about 0.2/sqrt(3)=0.115. The difference is about 3.75 such units, enough to check assumptions and the code carefully.</p></details>
 </article></section>
 <section class="lab" aria-labelledby="lab-6">
 <h3 id="lab-6">Lab · Price an option three ways</h3>
@@ -172,48 +354,122 @@
 
 <p>Unzip the <a href="quant-research-labs.zip" download>Python lab pack</a>, open a terminal in the extracted directory, and run:</p>
 <pre><code>python3 run.py 6</code></pre>
+<details class="code-walkthrough">
+<summary>Study a worked investigation in Python</summary>
+<p>Read the comments and predict the output. Run <code>python3 example-06.py</code> from the unpacked lab directory.</p>
+<pre><code>&quot;&quot;&quot;Verify the pricing implementation against a replicating account.
+
+Use explicit share and cash payments to price a one-step call by hand.
+Then run the supplied no-dividend tree using the same up and down
+multipliers. For a one-year step, exp(volatility) is the up multiplier.
+&quot;&quot;&quot;
+
+from math import exp, isclose, log
+from finance import tree_option
+
+spot, strike, rate = 100, 102, 0.03
+up = 1.20
+down = 1 / up
+payoff_up = max(spot * up - strike, 0)
+payoff_down = max(spot * down - strike, 0)
+shares = (payoff_up - payoff_down) / (spot * up - spot * down)
+cash = (payoff_down - shares * spot * down) / exp(rate)
+
+assert isclose(shares * spot * up + cash * exp(rate), payoff_up)
+assert isclose(shares * spot * down + cash * exp(rate), payoff_down, abs_tol=1e-12)
+replication = shares * spot + cash
+tree = tree_option(spot, strike, rate, log(up), 1, 1)
+assert isclose(replication, tree)
+print(f&quot;Shares {shares:.4f}; cash {cash:.4f}; price {tree:.4f}&quot;)
+
+# Raise the strike above the up node. Predict the new share, cash and
+# option values before running the same assertions.
+</code></pre>
+</details>
+<ol class="lab-steps">
+<li><strong>Establish a baseline.</strong> Price the one-period call by replication and by risk-neutral expectation. Identify the sign and ordering of each tree child in the Python implementation. Run module 6 and verify call–put parity with the displayed residual.</li>
+<li><strong>Run a controlled investigation.</strong> Test more step counts including adjacent even and odd values, keeping contract settings fixed. For Monte Carlo, use several independent seeds at two budgets and compare deviations with reported standard errors. Change the strike to see how many sampled payoffs remain positive.</li>
+<li><strong>Submit your evidence.</strong> Submit a convergence table with step count or sample size, reference price, signed error, and Monte Carlo standard error where applicable. Explain one behaviour that may occur even in correct code.</li>
+</ol>
+<details><summary>Checks and interpretation</summary><p>At a fixed payoff distribution, multiplying draws by four halves standard error on average. A tree refinement can move farther from the limit on a particular step. Parity residuals should remain close to numerical rounding when call and put share the same tree.</p></details>
 </section></section><section class="module" id="module-7"><h2>7. Hedging and model risk</h2><section class="chapter" id="chapter-7-1"><h3>7.1 Turn sensitivities into positions</h3>
 <article class="lesson" id="lesson-7-1-1">
 <h4>Estimate delta with finite differences</h4>
 <p>Delta is the spot price derivative of the option value. A central difference estimates it by repricing at S + h and S − h. Compare several h values because very small steps can amplify rounding error.</p>
+<p>For a call value V(S), calculate [V(S+h)−V(S−h)]/(2h) at the same maturity, strike, rate and volatility. Taylor expansion cancels the leading even terms. Plot or tabulate estimates over several h values. Accuracy can deteriorate again at very small h because the prices being subtracted round to nearly the same number.</p>
+<div class="worked-example">
 <p><strong>Worked example.</strong> If an option is worth 8.25 at spot 101 and 7.15 at 99, the central delta estimate is (8.25 − 7.15)/2 = 0.55.</p>
-<p><strong>Try it.</strong> What share position offsets the local spot sensitivity of one short option contract with a multiplier of 100?</p>
-<details><summary>Check your answer</summary><p>Long 55 shares, assuming the quoted delta is per share and other inputs are held fixed.</p></details>
+<p>A target share count includes both the sign of the option position and the contract multiplier. Delta is local and model-dependent. Track which input was changed when comparing two delta values.</p>
+</div>
+<p><strong>Quick check.</strong> What share position offsets the local spot sensitivity of one short option contract with a multiplier of 100?</p>
+<details><summary>See the answer</summary><p>Long 55 shares, assuming the quoted delta is per share and other inputs are held fixed.</p></details>
+<p><strong>Independent practice.</strong> A central difference with h=0.50 gives prices 5.33 and 4.87. Find delta and the shares needed to hedge two short calls each covering 100 shares.</p>
+<details><summary>See the worked solution</summary><p>Delta is (5.33−4.87)/1.00=0.46. Two short calls have −92 share-equivalent exposure. Hold +92 shares to offset the local sensitivity.</p></details>
 </article>
 <article class="lesson" id="lesson-7-1-2">
 <h4>Use gamma to explain curvature</h4>
 <p>Gamma is the second spot derivative. A local quadratic approximation adds 0.5 × gamma × spot change squared to the first-order delta effect.</p>
+<p>The symmetric second difference is [V(S+h)−2V(S)+V(S−h)]/h². It estimates gamma when the value is smooth. In the local expansion, delta contributes linearly in the spot move, whereas the gamma term scales with its square. A short option has the opposite sensitivities from the quoted long option.</p>
+<div class="worked-example">
 <p><strong>Worked example.</strong> With delta 0.5, gamma 0.04, and spot change +2, the estimated option move is 1 + 0.08 = 1.08.</p>
-<p><strong>Try it.</strong> For a −2 spot change, what does the same approximation give?</p>
-<details><summary>Check your answer</summary><p>−1 + 0.08 = −0.92. The curvature term is positive in both directions.</p></details>
+<p>A delta hedge cancels the first-order term at the spot where it is set. For a short call with positive long-call gamma, the hedged position retains negative curvature. Large moves, volatility changes and the passage of time can exceed the scope of the approximation.</p>
+</div>
+<p><strong>Quick check.</strong> For a −2 spot change, what does the same approximation give?</p>
+<details><summary>See the answer</summary><p>−1 + 0.08 = −0.92. The curvature term is positive in both directions.</p></details>
+<p><strong>Independent practice.</strong> With marks V(99)=4.60, V(100)=5.00 and V(101)=5.46, estimate delta and gamma. Approximate the long call&#x27;s change on a move up by 2.</p>
+<details><summary>See the worked solution</summary><p>Delta=(5.46−4.60)/2=0.43. Gamma=5.46−10+4.60=0.06. Estimated change is 0.43×2+0.5×0.06×4=0.98.</p></details>
 </article>
 <article class="lesson" id="lesson-7-1-3">
 <h4>Account for a self-financing hedge</h4>
 <p>The cash account funds changes in shares and keeps any initial premium or financing balance. For a short option hedge, terminal P&amp;L includes cash, liquidation proceeds, fees, and the payoff owed.</p>
+<p>At inception receive the short-option premium. At each hedge update, grow the previous cash balance at the model&#x27;s financing rate, then deduct the signed trading notional and fees. The shares held across price moves carry the stock exposure. At expiry liquidate the shares and deduct the realised call payoff. This reproduces a self-financing policy with stated funding and trading costs.</p>
+<div class="worked-example">
 <p><strong>Worked example.</strong> At zero rates, sell an option for 6 and buy 0.5 shares at 100. Cash becomes −44 before fees. If spot ends at 110 and payoff is 10, terminal P&amp;L is −44 + 55 − 10 = 1.</p>
-<p><strong>Try it.</strong> Add a fee of 0.5 at entry and a fee of 0.5 at exit. Recalculate.</p>
-<details><summary>Check your answer</summary><p>P&amp;L falls to zero.</p></details>
+<p>The premium is fixed by the opening trade in the capstone. Updating the volatility input for the hedge changes the target shares. It does not reissue the option at a revised premium. Test cash entries at each date, including final liquidation.</p>
+</div>
+<p><strong>Quick check.</strong> Add a fee of 0.5 at entry and a fee of 0.5 at exit. Recalculate.</p>
+<details><summary>See the answer</summary><p>P&amp;L falls to zero.</p></details>
+<p><strong>Independent practice.</strong> At zero rates, start with premium 7, buy 0.4 shares at 100, and adjust to 0.6 shares at 110. At expiry spot is 108 and strike 100. Compute terminal P&amp;L without fees.</p>
+<details><summary>See the worked solution</summary><p>Cash after the first trade is −33. Buying 0.2 more at 110 leaves −55. Liquidating 0.6 at 108 gives 64.8, then pay the option payoff 8. Terminal P&amp;L is 1.8.</p></details>
 </article></section><section class="chapter" id="chapter-7-2"><h3>7.2 Challenge the hedge</h3>
 <article class="lesson" id="lesson-7-2-1">
 <h4>Compare frequencies on matched paths</h4>
 <p>Keep each market path fixed when comparing hedge schedules. Pairwise differences remove the noise that comes from giving policies different markets. State whether trading costs are included.</p>
+<p>Generate each price path once and evaluate both schedules on it. The difference in realised loss on a paired path isolates the policy change from overall market variation. Keep the same option, premium, funding convention and cost model to preserve a useful comparison.</p>
+<div class="worked-example">
 <p><strong>Worked example.</strong> On one path, daily total cost is 0.9 and weekly cost is 0.3. The daily policy costs 0.6 more on that path.</p>
-<p><strong>Try it.</strong> What two measurements help decide whether that extra cost is justified?</p>
-<details><summary>Check your answer</summary><p>Compare terminal hedge errors and downside across both policies on the same paths, alongside the incremental costs.</p></details>
+<p>More frequent hedges can reduce discretisation error in a smooth model, but extra turnover can change net results. Look at absolute error, the worst losses and total transaction costs together. The objective you chose determines how to weigh those changes.</p>
+</div>
+<p><strong>Quick check.</strong> What two measurements help decide whether that extra cost is justified?</p>
+<details><summary>See the answer</summary><p>Compare terminal hedge errors and downside across both policies on the same paths, alongside the incremental costs.</p></details>
+<p><strong>Independent practice.</strong> Three matched cost-inclusive absolute errors are (2,3,1) for weekly and (1,4,0.5) for daily. Compute weekly-minus-daily improvement by path and on average.</p>
+<details><summary>See the worked solution</summary><p>Differences are 1, −1 and 0.5. The average improvement is 0.5/3≈0.167. Daily worsens one of the three paths.</p></details>
 </article>
 <article class="lesson" id="lesson-7-2-2">
 <h4>Stress jumps and volatility assumptions</h4>
 <p>Discrete updates leave exposure between rebalances. Jumps change spot before the next adjustment. A misspecified volatility affects model price and delta, even along a smooth path.</p>
+<p>Separate market generation from hedge inputs. Generate smooth and jump scenarios with controlled seeds. On each scenario evaluate a fixed hedge, then repeat while changing the volatility used in its delta calculation. Keep the initial premium common. This lets you distinguish path stress from model misspecification.</p>
+<div class="worked-example">
 <p><strong>Worked example.</strong> A position that is locally delta-neutral can still move from gamma on a large spot jump. Quarterly and daily rebalancing cannot prevent an instantaneous discontinuity.</p>
-<p><strong>Try it.</strong> Design a test that isolates misspecification from different random draws.</p>
-<details><summary>Check your answer</summary><p>Replay identical realised paths and change only the hedge volatility input.</p></details>
+<p>A single jump can make terminal hedging loss large even when the surrounding path looks calm. Raising hedge volatility can change delta and turnover, but its effect depends on moneyness, timing, and the option position. Report outcomes by scenario before averaging.</p>
+</div>
+<p><strong>Quick check.</strong> Design a test that isolates misspecification from different random draws.</p>
+<details><summary>See the answer</summary><p>Replay identical realised paths and change only the hedge volatility input.</p></details>
+<p><strong>Independent practice.</strong> Design a four-cell experiment that distinguishes jumps from using the wrong fixed volatility.</p>
+<details><summary>See the worked solution</summary><p>Use a smooth and a jump generator. On every generated path run one hedge near the background volatility and one at a misspecified value. Hold the premium and cost rule fixed. Compare volatility choice within scenarios and scenario effect within policies.</p></details>
 </article>
 <article class="lesson" id="lesson-7-2-3">
 <h4>Choose a hedge objective before comparing</h4>
 <p>Signed average error can hide offsetting gains and losses. Use a declared objective such as mean absolute error, tail shortfall, or cost-constrained risk. Keep signed P&amp;L available to detect a systematic bias.</p>
+<p>Select a primary loss based on purpose. Mean absolute P&amp;L measures distance from zero, squared error penalises large misses more, and expected shortfall describes a downside fraction. Signed mean can reveal systematic underpricing or bias even though it is a poor standalone dispersion measure.</p>
+<div class="worked-example">
 <p><strong>Worked example.</strong> Errors of −8 and +8 average zero but have mean absolute error 8. Errors of 1 and 1 have mean absolute error 1 and signed mean 1.</p>
-<p><strong>Try it.</strong> Which policy wins on signed mean closest to zero? Which wins on absolute error?</p>
-<details><summary>Check your answer</summary><p>The first wins on signed mean closest to zero; the second wins on absolute error.</p></details>
+<p>Cost-inclusive terminal P&amp;L may favour a schedule with less frequent trading even if its gross hedge error is larger. Present the gross and net convention and avoid tuning the objective after seeing which schedule wins.</p>
+</div>
+<p><strong>Quick check.</strong> Which policy wins on signed mean closest to zero? Which wins on absolute error?</p>
+<details><summary>See the answer</summary><p>The first wins on signed mean closest to zero; the second wins on absolute error.</p></details>
+<p><strong>Independent practice.</strong> A gross terminal error is +2 on one path and −2 on another. Costs are 1 on each path. Calculate signed net mean and net mean absolute P&amp;L.</p>
+<details><summary>See the worked solution</summary><p>Net results are +1 and −3. Signed net mean is −1. Mean absolute P&amp;L is (1+3)/2=2.</p></details>
 </article></section>
 <section class="lab" aria-labelledby="lab-7">
 <h3 id="lab-7">Lab · Compare two hedge schedules</h3>
@@ -221,6 +477,42 @@
 
 <p>Unzip the <a href="quant-research-labs.zip" download>Python lab pack</a>, open a terminal in the extracted directory, and run:</p>
 <pre><code>python3 run.py 7</code></pre>
+<details class="code-walkthrough">
+<summary>Study a worked investigation in Python</summary>
+<p>Read the comments and predict the output. Run <code>python3 example-07.py</code> from the unpacked lab directory.</p>
+<pre><code>&quot;&quot;&quot;Trace a short-option hedge whose delta is set once.
+
+The first share purchase uses the initial delta. With a two-day option
+and a rebalance interval longer than its life, the next stock trade is
+the final liquidation. This makes it possible to reconcile every cash
+movement independently of the loop in the starter.
+&quot;&quot;&quot;
+
+from math import isclose
+from finance import call_price_delta, hedge_path
+
+path = [100, 98, 105]
+strike, rate, volatility, fee = 100, 0, 0.25, 0.001
+premium, delta = call_price_delta(path[0], strike, rate, volatility, 2 / 252)
+initial_cost = delta * path[0] * fee
+exit_cost = delta * path[-1] * fee
+cash = premium - delta * path[0] - initial_cost
+expected = cash + delta * path[-1] - exit_cost - max(path[-1] - strike, 0)
+pnl, cost = hedge_path(path, strike, rate, premium, lambda _history: volatility, 3, fee)
+assert isclose(pnl, expected)
+assert isclose(cost, initial_cost + exit_cost)
+print(f&quot;Opening delta {delta:.4f}; funded cash {cash:.4f}; terminal P&amp;L {pnl:+.4f}&quot;)
+
+# Rebalance on day one as well. Add the day-one cash flow to the hand
+# check and calculate the exit trade using the new share position.
+</code></pre>
+</details>
+<ol class="lab-steps">
+<li><strong>Establish a baseline.</strong> Reconcile the last example by hand and trace cash and shares at inception, the first rebalance and expiry in the code. Use the same premium and path for the two schedules. Report whether the trading fee is per share or proportional to notional.</li>
+<li><strong>Run a controlled investigation.</strong> Vary the frequency at zero and nonzero cost on matched smooth paths. Then repeat with a jump and a misspecified hedge volatility. Calculate paired differences for at least one declared objective and compare error and trading cost across the scenarios.</li>
+<li><strong>Submit your evidence.</strong> Submit a one-path ledger, a matched summary table, and a recommendation under a declared loss metric. State which inputs were changed and which stayed fixed.</li>
+</ol>
+<details><summary>Checks and interpretation</summary><p>Zero transaction cost removes the fees term only. With identical policies on the same path, differences are exactly zero. Increasing rebalance frequency cannot eliminate an instantaneous jump between trades.</p></details>
 </section></section></div>
 </div>
 </main>

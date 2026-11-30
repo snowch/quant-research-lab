@@ -11,7 +11,7 @@ Hands-on quantitative finance and systematic trading research in Python. Start w
 | III. Systematic Trading Research | Time series, signals, backtesting, and execution | A walk-forward forecast and a backtest with timing and transaction-cost checks |
 | IV. Integrated Research Project | Research design, reproducibility, and model comparison | A held-out experiment and a short research memo on whether a volatility forecast improves a hedge |
 
-[Open the course](https://snowch.github.io/quant-research-lab/) or read the [syllabus](SYLLABUS.md). The course includes 60 core lessons, six optional primer lessons, and ten runnable Python labs. Each lesson includes a worked example and a check question.
+[Open the course](https://snowch.github.io/quant-research-lab/) or read the [syllabus](SYLLABUS.md). The course includes 60 core lessons, six optional primer lessons, and ten runnable Python labs. Each lesson includes a derivation or implementation walkthrough, a worked example, a quick check, and an independent practice problem with a worked solution.
 
 Clone this repository or download the lab pack from the course site. With Python 3.10 or newer, run an investigation from the repository root:
 
@@ -25,9 +25,9 @@ A browser experiment is also available in [Part I](https://snowch.github.io/quan
 
 ## Learning format
 
-The proposed schedule is 12 weeks at 6–8 hours per week. Start with basic algebra and the ability to read a short Python function. An optional primer introduces the notation and Python skills used in the labs. Follow the parts in order, or use the stated prerequisites to enter at Part II or III.
+The syllabus uses a suggested 12-week sequence. Pace depends on how much practice and implementation work you need. Start with basic algebra and the ability to read a short Python function. An optional primer introduces the notation and Python skills used in the labs. Follow the parts in order, or use the stated prerequisites to enter at Part II or III.
 
-Each lab starts with a prediction and a small case you can verify independently. Run the starter, inspect the result, change an assumption, and apply the method to a fresh case. Each part ends with an artifact you can rerun and explain.
+Each lab starts with a prediction and a small case you can verify independently. Run the starter, inspect the result, change an assumption, and apply the method to a fresh case. Each module lab specifies a baseline, a controlled investigation, and a submission with checks. Each part ends with an artifact you can rerun and explain.
 
 ## Materials and provenance
 
@@ -35,4 +35,4 @@ The syllabus, lessons, worked examples, assessments, site code, and lab code wer
 
 ## Maintain the course
 
-The source lessons are grouped by part under [course/](course/). Edit those files, then run `python3 scripts/build_course.py` to regenerate the static pages and Python lab pack. Run `python3 scripts/build_course.py --check` to verify the published files match their sources. GitHub Pages serves the contents of `docs/`.
+The source lessons are grouped by part under [course/](course/). The detailed teaching and lab instructions are in [course/teaching/](course/teaching/), and the worked lab code is in [course/walkthroughs/](course/walkthroughs/). Edit the source files, then run `python3 scripts/build_course.py` to regenerate the static pages and Python lab pack. Run `python3 scripts/build_course.py --check` to verify the published files match their sources. GitHub Pages serves the contents of `docs/`.
